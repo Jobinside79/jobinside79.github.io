@@ -16,7 +16,7 @@
 
 <meta name="claude:search" content="수호 컨설턴트의 약력과 합격 기업 200곳이 흐르는 띠, 취업인사이드의 취업 정보와 취업 컨설팅 홈페이지 초안입니다. 채용 공고별 자기소개서 작성법, 기업별 면접 준비 방법, 컨설팅 후기 게시판(기업명 검색 가능), 자기소개서·면접 두 과정 소개, 블로그 댓글과 숨고에서 원본을 확인할 수 있는 수강 후기 캡쳐 목록, 카카오톡 오픈채팅 상담 버튼이 있습니다. 남색 바탕에 합격 도장이 찍힌 지원서 그림이 들어간 랜딩 페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#141a2b,#e8ecf5);--mut:light-dark(#596178,#a0a9c0);--navy:#14234d;--deep:#0b1530;--soft:light-dark(#eef1f8,#111c3a);--acc:#ff6b4a;--hi:light-dark(#14234d,#a9bcf2);--line:light-dark(#dde2ee,#25315a);--card:light-dark(#ffffff,#0f1832)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -217,25 +217,16 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,107,74,.55)}70%{box-shadow:0 0 0 10px rgba(255,107,74,0)}100%{box-shadow:0 0 0 0 rgba(255,107,74,0)}}
 @media(prefers-reduced-motion:reduce){nav a.navcta{animation:none}}
 
-.hv{position:relative;max-width:480px;width:100%;margin:0 auto;padding:10px 10px 40px}
-.pp{position:relative;background:#fbfaf5;color:#2a2a2a;border-radius:3px;padding:26px 26px 22px 34px;transform:rotate(-1.2deg);box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(0,0,0,.6);background-image:linear-gradient(#fbfaf5 0,#fbfaf5 0),repeating-linear-gradient(transparent 0 31px,#e4e1d6 31px 32px);background-blend-mode:normal}
-.pp::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:1px;background:#f0b8b0}
-.pp-h{font-size:13px;font-weight:700;color:#555;border-bottom:1px solid #d9d5c8;padding-bottom:8px;margin-bottom:12px}
-.pp-h span{font-weight:400;color:#888}
-.pp-t{position:relative;font-size:15px;line-height:32px;margin:0 0 2px}
-.st{text-decoration:line-through;text-decoration-color:#d6342b;text-decoration-thickness:2px;color:#777}
-.ul{background:linear-gradient(transparent 82%,rgba(214,52,43,.55) 82% 92%,transparent 92%)}
-.ci{white-space:nowrap;padding:1px 6px;margin:0 -2px;border:2px solid #d6342b;border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
-.hw{font-family:"Nanum Pen Script",cursive;color:#d6342b;font-size:23px;line-height:1;font-weight:400}
-.hw1{display:block;margin:-4px 0 4px 40px;transform:rotate(-3deg)}
-.hw2{display:block;margin:-2px 0 4px 120px;transform:rotate(-2deg)}
-.hw3{margin:6px 0 0 60px;transform:rotate(-2deg)}
-.pp-f{margin-top:14px;text-align:left;font-size:12px;color:#999}
-.tag{position:absolute;right:-6px;bottom:0;background:#fff6c9;color:#3a3216;padding:16px 18px 12px;transform:rotate(3deg);box-shadow:0 10px 20px -10px rgba(0,0,0,.55);display:grid;gap:1px;min-width:150px}
-.tag b{font-size:17px}.tag span{font-size:13px}
-.tag-s{color:#e0a100;letter-spacing:2px}
-.tape{position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,255,255,.55);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-@media(max-width:760px){.pp{padding:22px 16px 84px 28px}.hv{padding-bottom:20px}.pp::before{left:16px}.pp-t{font-size:14px}.hw2{margin-left:40px}}
+
+.hv{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:500px;width:100%;margin:0 auto;padding-bottom:40px}
+.ph{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#22335f;box-shadow:0 24px 48px -24px rgba(0,0,0,.6)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph1{margin-top:48px}
+.ph2{margin-bottom:48px}
+.rate{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;color:#141a2b;border-radius:99px;padding:10px 20px 10px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);white-space:nowrap}
+.rate-s{color:#f5a700;font-size:15px;letter-spacing:1px}
+.rate b{display:block;font-size:15px;line-height:1.2}.rate small{font-size:12px;color:#596178}
+@media(max-width:760px){.hv{max-width:420px;gap:12px}.ph{border-radius:18px}.ph1{margin-top:32px}.ph2{margin-bottom:32px}}
 </style>
 </head>
 <body>
@@ -256,16 +247,10 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
     </div>
     <p class="hnote">2021년 ~ 2026년 11월, 취업인사이드 블로그 공지 기준</p>
   </div>
-  <div class="hv" role="img" aria-label="빨간 펜으로 첨삭한 자기소개서 종이와 숨고 평점 5.0, 취업분야 상위 3% 메모">
-    <div class="pp">
-      <p class="pp-h">자기소개서 1번 · 지원 동기와 관련 경험 <span>(700자)</span></p>
-      <p class="pp-t">저는 <span class="st">항상 성실하고 책임감 있는 사람입니다.</span><span class="hw hw1">경험으로 보여 주세요</span></p>
-      <p class="pp-t">편의점 아르바이트를 하며 <span class="ul">재고 정리 순서를 바꿔 폐기를 줄였습니다.</span><span class="hw hw2">얼마나? 숫자로!</span></p>
-      <p class="pp-t">이 경험을 살려 생산 현장에서도 <span class="ci">작은 낭비부터 찾는</span> 사원이 되겠습니다.</p>
-      <p class="hw hw3">좋아요. 이 문장을 첫 줄로</p>
-      <p class="pp-f">컨설턴트 첨삭 · 2차</p>
-    </div>
-    <div class="tag"><i class="tape" aria-hidden="true"></i><span class="tag-s">★★★★★</span><b>숨고 평점 5.0</b><span>취업분야 상위 3%</span></div>
+  <div class="hv">
+    <figure class="ph ph1"><img src="img/hero-man.webp" alt="휴대폰으로 결과를 확인하며 웃는 남성" width="640" height="800"></figure>
+    <figure class="ph ph2"><img src="img/hero-woman.webp" alt="휴대폰을 보며 기뻐하는 여성" width="640" height="800"></figure>
+    <div class="rate"><span class="rate-s" aria-hidden="true">★★★★★</span><div><b>숨고 평점 5.0</b><small>취업분야 상위 3%</small></div></div>
   </div>
 </div></header>
 
