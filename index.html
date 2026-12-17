@@ -280,6 +280,7 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
 .ihd.go .ibig span:nth-child(1){animation-delay:.1s}.ihd.go .ibig span:nth-child(2){animation-delay:.2s}.ihd.go .ibig span:nth-child(3){animation-delay:.32s}.ihd.go .ibig span:nth-child(4){animation-delay:.42s}
 .ihd.go .ibar{transform:scaleX(1);transition:transform .7s .6s cubic-bezier(.22,1,.36,1)}
 @keyframes ipop{to{opacity:1;transform:none}}
+.rhead,.feat{scroll-margin-top:90px}
 </style>
 </head>
 <body>
@@ -518,7 +519,7 @@ function render(){
   $('pg').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i+1}" aria-current="${i+1===page}">${i+1}</button>`).join(''):'';
 }
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;page=1;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-$('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=+b.dataset.p;render();$('reviews').scrollIntoView()});
+$('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=+b.dataset.p;render();document.querySelector('.rhead').scrollIntoView({block:'start'})});
 $('q').addEventListener('input',()=>{page=1;render()});
 render();
 
