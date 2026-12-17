@@ -218,15 +218,20 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
 @media(prefers-reduced-motion:reduce){nav a.navcta{animation:none}}
 
 
-.hv{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:500px;width:100%;margin:0 auto;padding-bottom:40px}
-.ph{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#22335f;box-shadow:0 24px 48px -24px rgba(0,0,0,.6)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph1{margin-top:48px}
-.ph2{margin-bottom:48px}
-.rate{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;color:#141a2b;border-radius:99px;padding:10px 20px 10px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);white-space:nowrap}
+
+.iv{position:relative;background:linear-gradient(160deg,#1e3168,#16264f);border:1px solid #2f4482;border-radius:24px;padding:clamp(26px,3.4vw,40px);max-width:500px;width:100%;margin:0 auto 28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.iv-e{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);background:rgba(255,107,74,.12);border-radius:99px;padding:5px 12px;margin-bottom:16px}
+.iv h2{font-size:clamp(26px,2.8vw,34px);line-height:1.25;margin-bottom:14px;color:#fff}
+.iv-p{color:#c7cfe4;font-size:16px;line-height:1.65;margin-bottom:22px}
+.iv-l{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.iv-l li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;color:#a9b5d6;font-size:14px}
+.iv-l li::before{content:"✓";grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.iv-l b{color:#fff;font-size:16px}
+.iv-b{width:100%}
+.iv{padding-bottom:64px}
 .rate-s{color:#f5a700;font-size:15px;letter-spacing:1px}
 .rate b{display:block;font-size:15px;line-height:1.2}.rate small{font-size:12px;color:#596178}
-@media(max-width:760px){.hv{max-width:420px;gap:12px}.ph{border-radius:18px}.ph1{margin-top:32px}.ph2{margin-bottom:32px}}
+.rate{position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;color:#141a2b;border-radius:99px;padding:10px 20px 10px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -247,11 +252,18 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
     </div>
     <p class="hnote">2021년 ~ 2026년 11월, 취업인사이드 블로그 공지 기준</p>
   </div>
-  <div class="hv">
-    <figure class="ph ph1"><img src="img/hero-man.webp" alt="회색 정장을 입고 웃는 남성" width="640" height="800"></figure>
-    <figure class="ph ph2"><img src="img/hero-woman.webp" alt="검정 정장을 입고 웃는 여성" width="640" height="800"></figure>
+  <aside class="iv" aria-labelledby="iv-t">
+    <p class="iv-e">면접 컨설팅</p>
+    <h2 id="iv-t">서류는 붙었는데<br>면접에서 떨어진다면</h2>
+    <p class="iv-p">면접관은 자기소개서에서 질문합니다. 내 자기소개서에서 나올 질문을 미리 뽑고, 실전처럼 연습해 어떤 질문에도 흔들리지 않게 준비합니다.</p>
+    <ul class="iv-l">
+      <li><b>예상 질문 7~9개</b>내 자기소개서 기반 맞춤 질문</li>
+      <li><b>모의 면접 피드백</b>답변 내용부터 말투·시선까지</li>
+      <li><b>나만의 답변 스크립트</b>어떤 질문에도 꺼내 쓰는 만능 템플릿</li>
+    </ul>
+    <a class="btn p iv-b" href="https://open.kakao.com/o/sb9z4aMi">면접 컨설팅 상담하기</a>
     <div class="rate"><span class="rate-s" aria-hidden="true">★★★★★</span><div><b>숨고 평점 5.0</b><small>취업분야 상위 3%</small></div></div>
-  </div>
+  </aside>
 </div></header>
 
 <section id="fit" class="band"><div class="in">
