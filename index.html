@@ -208,11 +208,41 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
 .faq details p{color:var(--mut);padding-bottom:18px}
 .sticky{display:none}
 @media(max-width:760px){.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;min-height:54px;border-radius:12px;background:#fee500;color:#191919;font-weight:700;font-size:17px;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}.sticky.hide{opacity:0;transform:translateY(16px);pointer-events:none}footer{padding-bottom:88px!important}}
+
+nav .scroll{align-items:center}
+nav a.navcta{flex:none;order:3}
+@media(max-width:760px){nav a.navcta{order:0;padding:6px 14px!important;font-size:15px}nav .scroll{order:1;flex-basis:100%}}
+nav a.navcta{background:var(--acc);color:#fff;opacity:1;padding:8px 18px;border-radius:99px;font-weight:700;text-decoration:none;box-shadow:0 0 0 0 rgba(255,107,74,.55);animation:ring 2.4s infinite}
+nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,107,74,.55)}70%{box-shadow:0 0 0 10px rgba(255,107,74,0)}100%{box-shadow:0 0 0 0 rgba(255,107,74,0)}}
+@media(prefers-reduced-motion:reduce){nav a.navcta{animation:none}}
+.hv{position:relative;max-width:500px;width:100%;margin:0 auto;padding:34px 34px 96px 26px;font-family:inherit}
+.hv-glow{position:absolute;inset:6% 4%;background:radial-gradient(closest-side,rgba(120,150,255,.38),transparent);filter:blur(10px)}
+.hv-doc{position:relative;background:linear-gradient(180deg,#fff,#f6f8fd);color:#141a2b;border-radius:18px;padding:24px 24px 28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.6) inset;transform:rotate(-2deg)}
+.hv-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.hv-tag{font-size:12px;font-weight:700;color:#14234d;background:#e7ecfa;border-radius:99px;padding:4px 10px}
+.hv-ok{font-size:12px;font-weight:700;color:#0f8a5f}
+.hv-ok::before{content:"● ";font-size:9px;vertical-align:1px}
+.hv-q{font-size:15px;font-weight:700;line-height:1.45;margin-bottom:14px;padding-right:12px}
+.hv-lines{display:grid;gap:9px}
+.hv-lines i{display:block;height:8px;border-radius:4px;background:#dfe4f0;width:96%}
+.hv-lines i.mk{background:linear-gradient(90deg,#ffe48a,#ffd36b);height:10px}
+.hv-note{margin-top:16px;background:#fff4f1;border-left:3px solid var(--acc);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;color:#5b2a1e}
+.hv-note b{display:block;color:var(--acc);font-size:12px;margin-bottom:2px}
+.hv-stamp{position:absolute;right:22px;top:118px;width:80px;height:80px;border-radius:50%;border:3px solid var(--acc);outline:1.5px solid var(--acc);outline-offset:-9px;color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:22px;transform:rotate(-14deg);background:rgba(255,255,255,.7)}
+.hv-card{position:absolute;z-index:2;background:#fff;border-radius:14px;color:#141a2b;box-shadow:0 18px 36px -12px rgba(0,0,0,.55)}
+.hv-card b{display:block;font-size:15px}.hv-card small{font-size:12px;color:#596178}
+.hv-res{top:0;right:0;border:1px solid #e3e8f4;display:flex;gap:10px;align-items:center;padding:12px 16px}
+.hv-ic{width:32px;height:32px;border-radius:50%;background:#22c38e;display:grid;place-items:center;font-weight:800}
+.hv-rate{left:0;bottom:0;padding:12px 16px;background:#1f3266;color:#fff;border:1px solid #34488a}.hv-rate small{color:#c7cfe4}
+.hv-stars{color:#ffc94a;letter-spacing:2px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.hv-res{animation:fl 5s ease-in-out infinite}.hv-rate{animation:fl 6s ease-in-out -2s infinite}@keyframes fl{50%{transform:translateY(-8px)}}}
+@media(max-width:760px){.hv{max-width:400px;padding:30px 14px 92px 8px}.hv-q{font-size:14px}.hv-stamp{top:130px;width:68px;height:68px;font-size:19px}}
 </style>
 </head>
 <body>
 
-<nav><div class="in"><b>취업인사이드</b><div class="scroll"><a href="#fit">이런 분께</a><a href="#curri">커리큘럼</a><a href="#reviews">수강 후기</a><a href="#about">소개</a><a href="#cos">합격 기업</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a><a href="#info">취업 정보</a><a href="https://blog.naver.com/wasgd94/223131984412">블로그</a></div></div></nav>
+<nav><div class="in"><b>취업인사이드</b><div class="scroll"><a href="#about">소개</a><a href="#cos">합격 기업</a><a href="#reviews">수강 후기</a><a href="#info">취업 정보</a><a href="https://blog.naver.com/wasgd94/223131984412">블로그</a></div><a href="#contact" class="navcta">상담 신청</a></div></nav>
 
 <header id="hero" class="band"><div class="in">
   <div>
@@ -228,35 +258,18 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
     </div>
     <p class="hnote">2021년 ~ 2026년 11월, 취업인사이드 블로그 공지 기준</p>
   </div>
-  <svg viewBox="0 0 480 420" role="img" aria-label="합격 도장이 찍힌 지원서와 합격 통지 봉투 그림">
-    <ellipse cx="250" cy="392" rx="200" ry="16" fill="#0b1530"/>
-    <g transform="rotate(-6 200 210)">
-      <rect x="70" y="40" width="250" height="330" rx="10" fill="#c9d3ec"/>
-      <rect x="62" y="34" width="250" height="330" rx="10" fill="#fff"/>
-      <rect x="62" y="34" width="250" height="56" rx="10" fill="#eef1f8"/>
-      <circle cx="102" cy="62" r="18" fill="#a9bcf2"/>
-      <circle cx="102" cy="56" r="7" fill="#fff"/><path d="M89 74a13 10 0 0 1 26 0z" fill="#fff"/>
-      <rect x="132" y="50" width="110" height="10" rx="5" fill="#141a2b"/>
-      <rect x="132" y="68" width="70" height="8" rx="4" fill="#a0a9c0"/>
-      <g fill="#d3d9e8"><rect x="84" y="112" width="70" height="8" rx="4" fill="#14234d"/><rect x="84" y="130" width="200" height="7" rx="3.5"/><rect x="84" y="145" width="180" height="7" rx="3.5"/><rect x="84" y="160" width="190" height="7" rx="3.5"/>
-      <rect x="84" y="190" width="60" height="8" rx="4" fill="#14234d"/><rect x="84" y="208" width="200" height="7" rx="3.5"/><rect x="84" y="223" width="150" height="7" rx="3.5"/><rect x="84" y="238" width="185" height="7" rx="3.5"/>
-      <rect x="84" y="268" width="80" height="8" rx="4" fill="#14234d"/><rect x="84" y="286" width="170" height="7" rx="3.5"/><rect x="84" y="301" width="120" height="7" rx="3.5"/></g>
-      <g transform="rotate(-14 180 290)" opacity=".92">
-        <circle cx="180" cy="290" r="44" fill="none" stroke="#ff6b4a" stroke-width="5"/>
-        <circle cx="180" cy="290" r="36" fill="none" stroke="#ff6b4a" stroke-width="2"/>
-        <text x="180" y="301" text-anchor="middle" font-size="30" font-weight="700" fill="#ff6b4a" font-family="IBM Plex Sans KR,sans-serif">합격</text>
-      </g>
-    </g>
-    <g transform="rotate(8 370 310)">
-      <rect x="284" y="246" width="180" height="118" rx="8" fill="#8aa0d8"/>
-      <rect x="278" y="240" width="180" height="118" rx="8" fill="#dfe6f8"/>
-      <path d="M278 248l90 58 90-58" fill="none" stroke="#a9bcf2" stroke-width="3"/>
-      <path d="M278 358l74-56M458 358l-74-56" stroke="#c3cfee" stroke-width="2"/>
-      <circle cx="368" cy="306" r="15" fill="#ff6b4a"/>
-      <path d="M361 306l5 5 10-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    </g>
-    <g fill="#fff"><path d="M400 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M40 300l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".6"/><path d="M430 180l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"/></g>
-  </svg>
+  <div class="hv" role="img" aria-label="첨삭 메모가 달린 자기소개서와 합격 소식, 숨고 평점 5.0 카드">
+    <div class="hv-glow" aria-hidden="true"></div>
+    <div class="hv-doc">
+      <div class="hv-top"><span class="hv-tag">자기소개서 · 1번 문항</span></div>
+      <p class="hv-q">지원 직무를 선택한 이유와 관련 경험을 작성해 주세요.</p>
+      <div class="hv-lines"><i></i><i class="mk"></i><i style="width:88%"></i><i></i><i class="mk" style="width:72%"></i><i style="width:60%"></i></div>
+      <div class="hv-note"><b>✎ 컨설턴트 메모</b>경험 → 직무 역량으로 연결. 숫자로 성과를 보여 주세요.</div>
+      <div class="hv-stamp">합격</div>
+    </div>
+    <div class="hv-card hv-res"><span class="hv-ic">✓</span><div><b>서류 합격</b><small>결과가 도착했어요</small></div></div>
+    <div class="hv-card hv-rate"><div class="hv-stars">★★★★★</div><b>숨고 평점 5.0</b><small>취업분야 상위 3%</small></div>
+  </div>
 </div></header>
 
 <section id="fit" class="band"><div class="in">
@@ -293,6 +306,35 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
   <p class="note">단계는 취업인사이드 블로그 소개 글의 커리큘럼 안내를 옮긴 것입니다. 버튼을 누르면 과정별 자세한 글로 이동합니다.</p>
 </div></section>
 
+<section id="about" class="band"><div class="in">
+  <div class="ab">
+    <div>
+      <h2>수호 컨설턴트를 소개합니다</h2>
+      <p class="lead">인사팀 채용 부서와 상장사 관리팀을 거쳐, 2021년부터 지원자 한 사람 한 사람과 1:1로 자기소개서와 면접을 준비해 왔습니다.</p>
+      <blockquote>“자기소개서는 나를 소개하는 글입니다. 5초 만에 만든 AI 자소서로는 차별성을 낼 수 없습니다.”</blockquote>
+      <p class="ab-p">1인으로 운영해 모든 의뢰를 받지 않습니다. 컨설팅의 질을 지키기 위해 매주 5명만 선정해 진행합니다.</p>
+      <div class="chipset"><span>자소설닷컴 X 취업인사이드</span></div>
+    </div>
+    <ol class="hist" id="hist"></ol>
+  </div>
+  <h3 class="why-t">모든 직무 첨삭이 가능한 이유</h3>
+  <div class="why" id="why"></div>
+  <p class="note">약력과 수치는 취업인사이드 블로그 소개 글(2026년 11월 공지)에서 옮겼습니다.</p>
+</div></section>
+
+<section id="cos" class="band"><div class="in">
+  <div class="coshead"><h2>합격 · 컨설팅 기업 <em>200곳</em> 이상</h2><p>대기업, 공기업, 금융권, 병원, 생산·기술직까지. 서류와 면접을 함께 준비해 합격한 기업들입니다.</p></div>
+</div>
+  <div class="mq" aria-hidden="true"><div class="row" data-r="0"></div><div class="row back" data-r="1"></div><div class="row" data-r="2"></div></div>
+<div class="in">
+  <details class="cl"><summary>전체 기업 보기 · 검색</summary>
+    <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="cq" type="search" placeholder="지원하려는 기업을 검색해 보세요" aria-label="합격 기업 검색"></div>
+    <p class="rc" id="crc"></p>
+    <ul class="cgrid" id="cgrid"></ul>
+  </details>
+  <p class="note">2021년 ~ 2026년 11월 기준, 서류·면접 합격 기업 중 일부입니다.</p>
+</div></section>
+
 <section id="reviews" class="band"><div class="in">
   <div class="trust">
     <h3>후기는 <em>100% 실제</em> 수강생이 직접 썼습니다</h3>
@@ -321,35 +363,6 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
     <div class="cta"><a class="btn p" href="https://blog.naver.com/wasgd94/223131984412">블로그에서 후기 더 보기</a><a class="btn g" href="https://soomgo.com/profile/users/4882228">숨고 후기 보기</a></div>
   </div>
   <dialog id="dlg"><img id="dimg" alt=""><button type="button" class="btn p" id="dclose">닫기</button></dialog>
-</div></section>
-
-<section id="about" class="band"><div class="in">
-  <div class="ab">
-    <div>
-      <h2>수호 컨설턴트를 소개합니다</h2>
-      <p class="lead">인사팀 채용 부서와 상장사 관리팀을 거쳐, 2021년부터 지원자 한 사람 한 사람과 1:1로 자기소개서와 면접을 준비해 왔습니다.</p>
-      <blockquote>“자기소개서는 나를 소개하는 글입니다. 5초 만에 만든 AI 자소서로는 차별성을 낼 수 없습니다.”</blockquote>
-      <p class="ab-p">1인으로 운영해 모든 의뢰를 받지 않습니다. 컨설팅의 질을 지키기 위해 매주 5명만 선정해 진행합니다.</p>
-      <div class="chipset"><span>자소설닷컴 X 취업인사이드</span></div>
-    </div>
-    <ol class="hist" id="hist"></ol>
-  </div>
-  <h3 class="why-t">모든 직무 첨삭이 가능한 이유</h3>
-  <div class="why" id="why"></div>
-  <p class="note">약력과 수치는 취업인사이드 블로그 소개 글(2026년 11월 공지)에서 옮겼습니다.</p>
-</div></section>
-
-<section id="cos" class="band"><div class="in">
-  <div class="coshead"><h2>합격 · 컨설팅 기업 <em>200곳</em> 이상</h2><p>대기업, 공기업, 금융권, 병원, 생산·기술직까지. 서류와 면접을 함께 준비해 합격한 기업들입니다.</p></div>
-</div>
-  <div class="mq" aria-hidden="true"><div class="row" data-r="0"></div><div class="row back" data-r="1"></div><div class="row" data-r="2"></div></div>
-<div class="in">
-  <details class="cl"><summary>전체 기업 보기 · 검색</summary>
-    <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="cq" type="search" placeholder="지원하려는 기업을 검색해 보세요" aria-label="합격 기업 검색"></div>
-    <p class="rc" id="crc"></p>
-    <ul class="cgrid" id="cgrid"></ul>
-  </details>
-  <p class="note">2021년 ~ 2026년 11월 기준, 서류·면접 합격 기업 중 일부입니다.</p>
 </div></section>
 
 <section id="faq" class="band"><div class="in">
