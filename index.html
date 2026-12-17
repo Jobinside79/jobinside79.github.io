@@ -230,15 +230,21 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
 .iv-b{width:100%}
 
 #hero .in{display:block}
-#hero .rate{display:inline-flex;align-items:center;gap:14px;background:#fff;color:#141a2b;border-radius:99px;padding:12px 26px 12px 20px;margin-bottom:24px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
-.rate-s{color:#f5a700;font-size:18px;letter-spacing:2px}
-.rate b{display:block;font-size:17px;line-height:1.25}.rate small{font-size:14px;color:#596178}
+#hero .rate{display:flex;width:max-content;max-width:100%;margin:0 auto 32px;align-items:center;gap:18px;background:#fff;color:#141a2b;border-radius:99px;padding:16px 36px 16px 28px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.rate-s{color:#f5a700;font-size:clamp(20px,2.4vw,28px);letter-spacing:3px}
+.rate b{display:block;font-size:clamp(19px,2vw,24px);line-height:1.25}.rate small{font-size:clamp(14px,1.4vw,16px);color:#596178}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
 .iv-e{align-self:flex-start}
 #hero .iv h1,#hero .iv h2{font-size:clamp(26px,2.8vw,34px);line-height:1.25;margin-bottom:14px;color:#fff;font-weight:700}
 .iv .iv-b{margin-top:auto}
 #hero .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
 #hero .stats>*{text-decoration:none;color:inherit}
+#hero .stats strong{font-size:clamp(40px,5vw,60px);line-height:1.05;letter-spacing:-.5px}
+#hero .stats>*>span{font-size:16px}
+#hero .stats.anim>*{opacity:0;transform:scale(.5) translateY(14px)}
+#hero .stats.anim.go>*{animation:pop .75s cubic-bezier(.18,1.5,.4,1) forwards}
+#hero .stats.anim.go>:nth-child(2){animation-delay:.12s}#hero .stats.anim.go>:nth-child(3){animation-delay:.24s}#hero .stats.anim.go>:nth-child(4){animation-delay:.36s}
+@keyframes pop{0%{opacity:0;transform:scale(.5) translateY(14px)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
 #hero .stats a:hover span{text-decoration:underline}
 @media(max-width:640px){#hero .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
 </style>
@@ -263,7 +269,7 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
     </section>
     <section class="iv" aria-labelledby="iv-t">
       <p class="iv-e">면접 컨설팅</p>
-      <h2 id="iv-t">서류는 붙었는데<br>면접에서 떨어진다면</h2>
+      <h2 id="iv-t">면접이 두렵거나<br>자꾸 떨어진다면</h2>
       <p class="iv-p">면접관은 자기소개서에서 질문합니다. 내 자기소개서에서 나올 질문을 미리 뽑고, 실전처럼 연습해 어떤 질문에도 흔들리지 않게 준비합니다.</p>
       <ul class="iv-l">
         <li><b>예상 질문 7~9개</b>내 자기소개서 기반 맞춤 질문</li>
@@ -375,6 +381,21 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
   <dialog id="dlg"><img id="dimg" alt=""><button type="button" class="btn p" id="dclose">닫기</button></dialog>
 </div></section>
 
+<section id="info" class="band"><div class="in">
+  <h2>취업 정보</h2>
+  <p class="lead">채용 공고별 자기소개서 작성법, 기업별 면접 준비 방법, 컨설팅 후기를 모아 둡니다.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-job" aria-selected="true">채용 공고 (자소서 작성법)</button>
+    <button type="button" role="tab" id="t-essay" aria-selected="false">기업별 면접 준비 방법</button>
+    <button type="button" role="tab" id="t-rev" aria-selected="false">컨설팅 후기</button>
+  </div>
+  <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="ps" type="search" placeholder="기업명으로 검색 (예: SK하이닉스, 삼천리)" aria-label="기업명으로 글 검색"></div>
+  <p class="rc" id="rc" aria-live="polite"></p>
+  <div class="posts" id="posts" role="tabpanel"></div>
+  <div class="pg" id="ppg"></div>
+  <p class="note">평소에는 최근 글 30개를 보여 주고, 검색하면 카테고리의 모든 글에서 찾습니다. <a id="allLink" href="https://blog.naver.com/wasgd94"></a></p>
+</div></section>
+
 <section id="faq" class="band"><div class="in">
   <h2>자주 묻는 질문</h2>
   <p class="lead">상담 전에 가장 많이 물어보시는 것들입니다.</p>
@@ -391,21 +412,6 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
   <div class="ask"><b>빠른 상담을 위해 함께 보내 주세요</b><ol><li>지원 기업과 직무</li><li>자기소개서 문항과 글자 수</li><li>학교와 전공</li><li>취득 자격증</li><li>사회 경험</li></ol></div>
   <a class="btn k" href="https://open.kakao.com/o/sb9z4aMi" id="kakao">카카오톡 오픈채팅으로 상담하기</a>
   <p class="url" id="kurl">open.kakao.com/o/sb9z4aMi</p>
-</div></section>
-
-<section id="info" class="band"><div class="in">
-  <h2>취업 정보</h2>
-  <p class="lead">채용 공고별 자기소개서 작성법, 기업별 면접 준비 방법, 컨설팅 후기를 모아 둡니다.</p>
-  <div class="tabs" role="tablist">
-    <button type="button" role="tab" id="t-job" aria-selected="true">채용 공고 (자소서 작성법)</button>
-    <button type="button" role="tab" id="t-essay" aria-selected="false">기업별 면접 준비 방법</button>
-    <button type="button" role="tab" id="t-rev" aria-selected="false">컨설팅 후기</button>
-  </div>
-  <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="ps" type="search" placeholder="기업명으로 검색 (예: SK하이닉스, 삼천리)" aria-label="기업명으로 글 검색"></div>
-  <p class="rc" id="rc" aria-live="polite"></p>
-  <div class="posts" id="posts" role="tabpanel"></div>
-  <div class="pg" id="ppg"></div>
-  <p class="note">평소에는 최근 글 30개를 보여 주고, 검색하면 카테고리의 모든 글에서 찾습니다. <a id="allLink" href="https://blog.naver.com/wasgd94"></a></p>
 </div></section>
 
 <a class="sticky" href="https://open.kakao.com/o/sb9z4aMi" id="stk">카카오톡으로 상담하기</a>
@@ -455,7 +461,7 @@ const reviews=[
  {img:'reviews/r12.webp',s:'블로그',c:'자기소개서',r:'서울우유협동조합',n:'',d:'2026.12.6.',t:'서울우유 우유 질문지 전화 인터뷰 AI'},
  {img:'reviews/r13.webp',s:'블로그',c:'면접',r:'SK하이닉스',n:'',d:'2026.12.15.',t:'SK 하이닉스 반도체 비전공 모의면접 스크립트'}
 ].reverse();
-const cats=['전체','자기소개서','면접'];let cat='전체',page=1;const per=12;
+const cats=['전체','자기소개서','면접'];let cat='전체',page=1;const per=6;
 $('total').textContent='400+';
 $('chips').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==='전체'}">${c}</button>`).join('');
 function render(){
@@ -487,6 +493,7 @@ if('IntersectionObserver' in window&&!RM){
   document.querySelectorAll('section .in > h2, .two, .ab, .why, .trust, .feat, .posts, .coshead').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');rvo.observe(el)}});
   const cto=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cto.unobserve(e.target);const el=e.target,to=+el.dataset.to,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=Math.round(to*(1-(1-k)**3));el.textContent=v.toLocaleString('ko-KR');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
   document.querySelectorAll('.cnt').forEach(el=>cto.observe(el));
+  const st=document.querySelector('#hero .stats');if(st){st.classList.add('anim');const so2=new IntersectionObserver(es=>{if(es[0].isIntersecting){st.classList.add('go');so2.disconnect()}},{threshold:.3});so2.observe(st)}
 }
 const stk=$('stk');if(stk&&'IntersectionObserver' in window){const vis=new Set();const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));stk.classList.toggle('hide',vis.size>0)});['hero','contact'].forEach(id=>so.observe($(id)))}
 const dlg=$('dlg');
