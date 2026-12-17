@@ -245,8 +245,26 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
 #hero .stats.anim.go>*{animation:pop .75s cubic-bezier(.18,1.5,.4,1) forwards}
 #hero .stats.anim.go>:nth-child(2){animation-delay:.12s}#hero .stats.anim.go>:nth-child(3){animation-delay:.24s}#hero .stats.anim.go>:nth-child(4){animation-delay:.36s}
 @keyframes pop{0%{opacity:0;transform:scale(.5) translateY(14px)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
-#hero .stats a:hover span{text-decoration:underline}
 @media(max-width:640px){#hero .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+#rate85{padding-block:clamp(24px,4vw,56px)}
+.r85{position:relative;overflow:hidden;text-align:center;background:var(--navy);color:#fff;border-radius:28px;padding:clamp(36px,6vw,72px) 20px;isolation:isolate}
+.r85::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,107,74,.35) 80%,transparent 90%);animation:spin 8s linear infinite}
+.r85::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:26px;background:radial-gradient(ellipse at 50% 30%,#21357a,var(--navy) 70%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.r85-k{font-size:15px;font-weight:600;color:#a9b5d6;letter-spacing:.5px;margin-bottom:6px}
+.r85-n{display:flex;align-items:baseline;justify-content:center;gap:14px;line-height:1}
+.r85-l{font-size:clamp(24px,3.4vw,40px);font-weight:700}
+.r85-n strong{font-size:clamp(84px,14vw,168px);font-weight:800;letter-spacing:-3px;background:linear-gradient(180deg,#ffb199,#ff6b4a 60%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(255,107,74,.25)}
+.r85-t{font-size:clamp(17px,2vw,22px);margin-top:14px;color:#dfe5f5}
+.r85-t em{font-style:normal;font-weight:700;color:#fff;background:linear-gradient(transparent 62%,rgba(255,107,74,.55) 62%);background-size:0 100%;background-repeat:no-repeat;transition:background-size 1s .9s ease}
+.r85.go .r85-t em{background-size:100% 100%}
+.r85.anim .r85-n{opacity:0;transform:scale(.6)}
+.r85.anim.go .r85-n{animation:pop .9s cubic-bezier(.18,1.5,.4,1) forwards}
+.r85.anim .r85-k,.r85.anim .r85-t{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.r85.anim.go .r85-k{opacity:1;transform:none}
+.r85.anim.go .r85-t{opacity:1;transform:none;transition-delay:.5s}
+@media(prefers-reduced-motion:reduce){.r85::before{animation:none}.r85-t em{background-size:100% 100%;transition:none}}
 </style>
 </head>
 <body>
@@ -282,14 +300,14 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
   <div class="stats">
     <div><strong><span class="cnt" data-to="1000">1,000</span>+</strong><span>서류·면접 코칭</span></div>
     <div><strong><span class="cnt" data-to="85">85</span>%</strong><span>합격률</span></div>
-    <a href="#reviews"><strong><span class="cnt" data-to="400">400</span>+</strong><span>합격 카톡·후기 →</span></a>
+    <div><strong><span class="cnt" data-to="400">400</span>+</strong><span>합격 카톡·후기</span></div>
     <div><strong><span class="cnt" data-to="200">200</span>곳+</strong><span>합격·컨설팅 기업</span></div>
   </div>
   <p class="hnote">2021년 ~ 2026년 11월, 취업인사이드 블로그 공지 기준</p>
 </div></header>
 
 <section id="fit" class="band"><div class="in">
-  <h2>이런 고민이라면 맞습니다</h2>
+  <h2>이런 고민이라면 전문가와 함께 해야 합격합니다</h2>
   <p class="lead">혼자 몇 번을 고쳐도 제자리라면, 문장이 아니라 어떤 경험을 꺼낼지부터 다시 정해야 합니다.</p>
   <div class="fit">
     <article><p class="q">“몇 번째 서류에서 떨어지는데, 뭐가 문제인지 모르겠어요”</p><p>30분 인터뷰에서 내 모든 경험과 직무 스토리를 끌어내고, 지원하는 직무에 맞는 글로 작성해 드려요.</p></article>
@@ -300,18 +318,26 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
   <div class="cta" style="margin-top:28px"><a class="btn p" href="#contact">내 상황으로 상담하기</a><a class="btn g fitg" href="#curri">진행 과정 보기</a></div>
 </div></section>
 
+<section id="rate85" class="band" aria-label="합격률 85% 컨설턴트"><div class="in">
+  <div class="r85">
+    <p class="r85-k">서류 · 면접 코칭 1,000건 이상의 결과</p>
+    <p class="r85-n"><span class="r85-l">합격률</span> <strong><span class="cnt" data-to="85">85</span>%</strong></p>
+    <p class="r85-t">합격률 85%의 컨설턴트가 <em>처음부터 끝까지 1:1로</em> 함께합니다</p>
+  </div>
+</div></section>
+
 <section id="about" class="band"><div class="in">
   <div class="ab">
     <div>
       <h2>수호 컨설턴트를 소개합니다</h2>
       <p class="lead">인사팀 채용 부서와 상장사 관리팀을 거쳐, 2021년부터 지원자 한 사람 한 사람과 1:1로 자기소개서와 면접을 준비해 왔습니다.</p>
-      <blockquote>“자기소개서는 나를 소개하는 글입니다. 5초 만에 만든 AI 자소서로는 차별성을 낼 수 없습니다.”</blockquote>
+      <blockquote>“자기소개서는 나를 소개하는 글입니다. 5초 만에 만든 AI 취업준비는 결국 탄로납니다.”</blockquote>
       <p class="ab-p">1인으로 운영해 모든 의뢰를 받지 않습니다. 컨설팅의 질을 지키기 위해 매주 5명만 선정해 진행합니다.</p>
       <div class="chipset"><span>자소설닷컴 X 취업인사이드</span></div>
     </div>
     <ol class="hist" id="hist"></ol>
   </div>
-  <h3 class="why-t">모든 직무 첨삭이 가능한 이유</h3>
+  <h3 class="why-t">모든 직무 컨설팅이 가능한 이유</h3>
   <div class="why" id="why"></div>
   <p class="note">약력과 수치는 취업인사이드 블로그 소개 글(2026년 11월 공지)에서 옮겼습니다.</p>
 </div></section>
@@ -497,7 +523,7 @@ if('IntersectionObserver' in window&&!RM){
   document.querySelectorAll('section .in > h2, .two, .ab, .why, .trust, .feat, .posts, .coshead').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');rvo.observe(el)}});
   const cto=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cto.unobserve(e.target);const el=e.target,to=+el.dataset.to,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=Math.round(to*(1-(1-k)**3));el.textContent=v.toLocaleString('ko-KR');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
   document.querySelectorAll('.cnt').forEach(el=>cto.observe(el));
-  const st=document.querySelector('#hero .stats');if(st){st.classList.add('anim');const so2=new IntersectionObserver(es=>{if(es[0].isIntersecting){st.classList.add('go');so2.disconnect()}},{threshold:.3});so2.observe(st)}
+  const st=document.querySelector('#hero .stats');if(st){st.classList.add('anim');const r85=document.querySelector('.r85');if(r85){r85.classList.add('anim');const o85=new IntersectionObserver(es=>{if(es[0].isIntersecting){r85.classList.add('go');o85.disconnect()}},{threshold:.4});o85.observe(r85)}const so2=new IntersectionObserver(es=>{if(es[0].isIntersecting){st.classList.add('go');so2.disconnect()}},{threshold:.3});so2.observe(st)}
 }
 const stk=$('stk');if(stk&&'IntersectionObserver' in window){const vis=new Set();const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));stk.classList.toggle('hide',vis.size>0)});['hero','contact'].forEach(id=>so.observe($(id)))}
 const dlg=$('dlg');
