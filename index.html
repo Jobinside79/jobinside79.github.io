@@ -183,8 +183,15 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
 .cs li::before{content:counter(c);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 :root[data-theme=dark] .cs li::before{background:#2a3d75}
 .cs span{color:var(--mut);font-size:15px}
-.feat{margin-bottom:36px}
-.feat h3{font-size:22px;margin-bottom:14px}.feat small{font-size:14px;color:var(--mut);font-weight:400;margin-left:6px}
+.feat{margin:56px 0 48px}
+.feat h3{position:relative;display:inline-block;font-size:clamp(28px,3.6vw,40px);margin-bottom:22px;padding-bottom:10px}.feat small{font-size:15px;color:var(--mut);font-weight:500;margin-left:8px;vertical-align:middle}
+.fbar{position:absolute;left:0;bottom:0;width:100%;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc),#ffb39f);transform-origin:left}
+.fl a{transition:border-color .2s,transform .2s,box-shadow .2s}.fl a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,35,77,.08)}
+.feat.anim .fh{opacity:0;transform:translateY(16px)}.feat.anim .fbar{transform:scaleX(0)}.feat.anim .fl a{opacity:0;transform:translateY(12px)}
+.feat.go .fh{opacity:1;transform:none;transition:opacity .5s,transform .5s}.feat.go .fbar{transform:scaleX(1);transition:transform .6s .25s cubic-bezier(.22,1,.36,1)}
+.feat.go .fl a{animation:fin .45s ease forwards;animation-delay:calc(var(--i)*45ms + .2s)}
+.feat.go .fl.re a{animation-delay:calc(var(--i)*35ms)}
+@keyframes fin{to{opacity:1;transform:none}}
 .fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .fl a{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 16px;line-height:1.4;color:var(--ink);border-radius:10px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
 .fl a:hover{border-color:var(--acc)}
@@ -412,7 +419,7 @@ img{-webkit-user-drag:none}
     <div class="cta" style="grid-column:1/-1"><a class="btn p" href="https://blog.naver.com/wasgd94/223131984412">블로그 댓글에서 원본 보기</a><a class="btn g" href="https://soomgo.com/profile/users/4882228" id="soomgo">숨고에서 원본 보기</a></div>
   </div>
   <div class="feat">
-    <h3>대표 합격 후기 <small>실제 카톡 첨부</small></h3>
+    <h3 class="fh">대표 합격 후기 <small>실제 카톡 첨부</small><i class="fbar" aria-hidden="true"></i></h3>
     <div class="fl" id="feat"></div>
     <div class="pg" id="fpg"></div>
   </div>
@@ -546,16 +553,16 @@ const why=['지금도 산업과 직무를 공부합니다.','합격자들과 소
 $('why').innerHTML=why.map((w,i)=>`<div><b>${i+1}</b><p>${w}</p></div>`).join('');
 const feat=[['에이치씨엠 자기소개서 합격 후기','224504174688','자소서'],['KT&G 9급 영업직 자소서 합격 후기','224146675063','자소서'],['삼천리 안전관리 초대졸 최종합격 후기','224490393954','최종'],['SK하이닉스 메인트·오퍼레이터 합격 후기','224491683769','자소서'],['농협경제지주 7급 일반직 자소서 합격 후기','224227150937','자소서'],['SK에너지 채용 컨설팅 후기','224423994201','컨설팅'],['현대트랜시스 기술 정규직 합격 후기','224431854347','합격'],['오리온 청주공장 생산직 현직자 꿀팁','224433511957','꿀팁'],['CGV 인사직무 컨설팅 후기','224425308586','컨설팅'],['농협은행 서류 합격 후기','224056967934','자소서'],['한화손해보험 일반직 합격 후기','224050518454','합격'],['고려아연 온산제련소 귀금속팀 합격 후기','224416340830','합격'],['HD현대 조선3사 생산기술직 최종합격 후기','224045770737','최종'],['인천국제공항보안 보안검색 최종합격 후기','224414099391','최종'],['현대해상 점포영업관리 면접 합격 후기','224082723965','면접'],['바이넥스 QA 서류 합격 후기 (재지원 합격)','224122353369','자소서'],['현대모비스 BU 자기소개서 합격 후기','224304725805','자소서'],['현대엘리베이터 인턴 면접 컨설팅 후기','224297270662','면접'],['심평원 심사직 자소서 합격 후기','224254841582','자소서'],['SK하이닉스 오퍼레이터 자기소개서 합격 후기','224133684355','자소서'],['KT&G 9급 영업직 합격 후기','224081430986','합격'],['대한항공 객실승무원 자소서 합격 후기','224052564796','자소서'],['한전MCS 발전직 합격 후기','224051029579','합격'],['대원제약 생산직 자소서 합격 후기','224184932168','자소서'],['고려아연 온산제련소 기능직 합격 후기','224140349900','합격'],['계룡건설 경영지원 합격 후기','223620355186','자소서'],['대한항공 객실승무원 합격 후기','223189250244','자소서'],['LG전자 합격 후기','223235810331','자소서'],['하남도시공사 합격 후기','223198367098','자소서'],['오리온 일반관리 서류 합격 후기','223619740802','자소서'],['항공우주연구원 합격 후기','223220752709','면접'],['공무원 면접 합격 후기','223186772766','면접'],['LH 면접 합격 후기','223154809228','면접'],['녹십자 합격 후기','223570365121','면접']];
 const fper=12;let fp=1;
-function showFeat(){const pages=Math.ceil(feat.length/fper);$('feat').innerHTML=feat.slice((fp-1)*fper,fp*fper).map(([t,n,k])=>`<a href="https://blog.naver.com/wasgd94/${n}"><em>${k}</em>${esc(t)}</a>`).join('');$('fpg').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i+1}" aria-current="${i+1===fp}">${i+1}</button>`).join(''):''}
+function showFeat(){const pages=Math.ceil(feat.length/fper);$('feat').innerHTML=feat.slice((fp-1)*fper,fp*fper).map(([t,n,k],i)=>`<a href="https://blog.naver.com/wasgd94/${n}" style="--i:${i}"><em>${k}</em>${esc(t)}</a>`).join('');$('fpg').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i+1}" aria-current="${i+1===fp}">${i+1}</button>`).join(''):''}
 showFeat();
-$('fpg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fp=+b.dataset.p;showFeat();document.querySelector('.feat').scrollIntoView({block:'start'})});
+$('fpg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fp=+b.dataset.p;$('feat').classList.add('re');showFeat();document.querySelector('.feat').scrollIntoView({block:'start'})});
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window&&!RM){
   const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rvo.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('section .in > h2, .two, .ab, .why, .trust, .feat, .posts, .coshead').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');rvo.observe(el)}});
+  document.querySelectorAll('section .in > h2, .two, .ab, .why, .trust, .posts, .coshead').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');rvo.observe(el)}});
   const cto=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cto.unobserve(e.target);const el=e.target,to=+el.dataset.to,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=Math.round(to*(1-(1-k)**3));el.textContent=v.toLocaleString('ko-KR');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
   document.querySelectorAll('.cnt').forEach(el=>cto.observe(el));
-  const ih=$('ihd');if(ih){ih.classList.add('anim');const oi=new IntersectionObserver(es=>{if(es[0].isIntersecting){ih.classList.add('go');oi.disconnect()}},{threshold:.5});oi.observe(ih)}const st=document.querySelector('#hero .stats');if(st){st.classList.add('anim');const r85=document.querySelector('.r85');if(r85){r85.classList.add('anim');const o85=new IntersectionObserver(es=>{if(es[0].isIntersecting){r85.classList.add('go');o85.disconnect()}},{threshold:.4});o85.observe(r85)}const so2=new IntersectionObserver(es=>{if(es[0].isIntersecting){st.classList.add('go');so2.disconnect()}},{threshold:.3});so2.observe(st)}
+  const fe=document.querySelector('.feat');if(fe){fe.classList.add('anim');const of=new IntersectionObserver(es=>{if(es[0].isIntersecting){fe.classList.add('go');of.disconnect()}},{threshold:.25});of.observe(fe)}const ih=$('ihd');if(ih){ih.classList.add('anim');const oi=new IntersectionObserver(es=>{if(es[0].isIntersecting){ih.classList.add('go');oi.disconnect()}},{threshold:.5});oi.observe(ih)}const st=document.querySelector('#hero .stats');if(st){st.classList.add('anim');const r85=document.querySelector('.r85');if(r85){r85.classList.add('anim');const o85=new IntersectionObserver(es=>{if(es[0].isIntersecting){r85.classList.add('go');o85.disconnect()}},{threshold:.4});o85.observe(r85)}const so2=new IntersectionObserver(es=>{if(es[0].isIntersecting){st.classList.add('go');so2.disconnect()}},{threshold:.3});so2.observe(st)}
 }
 const stk=$('stk');if(stk&&'IntersectionObserver' in window){const vis=new Set();const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));stk.classList.toggle('hide',vis.size>0)});['hero','contact'].forEach(id=>so.observe($(id)))}
 const dlg=$('dlg');
