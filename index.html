@@ -194,17 +194,32 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+#hero h1{font-size:clamp(30px,4.4vw,48px)}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.fit article{background:var(--soft);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.fit .q{font-size:18px;font-weight:700;line-height:1.45;color:var(--hi)}
+.fit p:not(.q){color:var(--mut);font-size:15px}
+.fitg{color:var(--hi)}
+#info{background:var(--soft)}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;min-height:58px;display:flex;align-items:center}
+.faq details p{color:var(--mut);padding-bottom:18px}
+mark.todo{background:#fff3a8;color:#5a4500;padding:2px 6px;border-radius:4px;font-weight:600}
+.sticky{display:none}
+@media(max-width:760px){.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;min-height:54px;border-radius:12px;background:#fee500;color:#191919;font-weight:700;font-size:17px;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}.sticky.hide{opacity:0;transform:translateY(16px);pointer-events:none}footer{padding-bottom:88px!important}}
 </style>
 </head>
 <body>
 
-<nav><div class="in"><b>취업인사이드</b><div class="scroll"><a href="https://blog.naver.com/wasgd94/223131984412">블로그</a><a href="#about">소개</a><a href="#cos">합격 기업</a><a href="#info">취업 정보</a><a href="#curri">커리큘럼</a><a href="#reviews">수강 후기</a><a href="#contact">상담 신청</a></div></div></nav>
+<nav><div class="in"><b>취업인사이드</b><div class="scroll"><a href="#fit">이런 분께</a><a href="#curri">커리큘럼</a><a href="#reviews">수강 후기</a><a href="#about">소개</a><a href="#cos">합격 기업</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a><a href="#info">취업 정보</a><a href="https://blog.naver.com/wasgd94/223131984412">블로그</a></div></div></nav>
 
 <header id="hero" class="band"><div class="in">
   <div>
     <p class="badge">숨고 취업분야 상위 3% · 평점 5.0</p>
-    <h1>자기소개서부터 면접까지, 취업인사이드와 함께</h1>
-    <p class="sub">1:1 인터뷰로 지원자의 경험을 끌어내, 직무에 맞는 나만의 자기소개서와 면접 답변을 만듭니다.</p>
+    <h1>서류에서 자꾸 떨어진다면,<br>문장보다 경험 정리가 먼저입니다</h1>
+    <p class="sub">30분 전화 인터뷰로 내 경험을 끌어내, 지원하는 회사와 직무에 맞는 자기소개서와 면접 답변으로 만들어 드립니다.</p>
     <div class="cta"><a class="btn p" href="#contact">카카오톡 상담하기</a><a class="btn g" href="#reviews">실제 후기 400+개</a></div>
     <div class="stats">
       <div><strong><span class="cnt" data-to="1000">1,000</span>+</strong><span>서류·면접 코칭</span></div>
@@ -245,48 +260,16 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
   </svg>
 </div></header>
 
-<section id="cos" class="band"><div class="in">
-  <div class="coshead"><h2>합격 · 컨설팅 기업 <em>200곳</em> 이상</h2><p>대기업, 공기업, 금융권, 병원, 생산·기술직까지. 서류와 면접을 함께 준비해 합격한 기업들입니다.</p></div>
-</div>
-  <div class="mq" aria-hidden="true"><div class="row" data-r="0"></div><div class="row back" data-r="1"></div><div class="row" data-r="2"></div></div>
-<div class="in">
-  <details class="cl"><summary>전체 기업 보기 · 검색</summary>
-    <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="cq" type="search" placeholder="지원하려는 기업을 검색해 보세요" aria-label="합격 기업 검색"></div>
-    <p class="rc" id="crc"></p>
-    <ul class="cgrid" id="cgrid"></ul>
-  </details>
-  <p class="note">2021년 ~ 2026년 11월 기준, 서류·면접 합격 기업 중 일부입니다.</p>
-</div></section>
-
-<section id="about" class="band"><div class="in">
-  <div class="ab">
-    <div>
-      <h2>수호 컨설턴트를 소개합니다</h2>
-      <p class="lead">인사팀 채용 부서와 상장사 관리팀을 거쳐, 2021년부터 지원자 한 사람 한 사람과 1:1로 자기소개서와 면접을 준비해 왔습니다.</p>
-      <blockquote>“자기소개서는 나를 소개하는 글입니다. 5초 만에 만든 AI 자소서로는 차별성을 낼 수 없습니다.”</blockquote>
-      <p class="ab-p">1인으로 운영해 모든 의뢰를 받지 않습니다. 컨설팅의 질을 지키기 위해 매주 5명만 선정해 진행합니다.</p>
-      <div class="chipset"><span>숨고 취업분야 상위 3%</span><span>별점 5.0 만점</span><span>자소설닷컴 X 취업인사이드</span><span>블로그 누적 조회 29만 회+</span></div>
-    </div>
-    <ol class="hist" id="hist"></ol>
+<section id="fit" class="band"><div class="in">
+  <h2>이런 고민이라면 맞습니다</h2>
+  <p class="lead">혼자 몇 번을 고쳐도 제자리라면, 문장이 아니라 어떤 경험을 꺼낼지부터 다시 정해야 합니다.</p>
+  <div class="fit">
+    <article><p class="q">“몇 번째 서류에서 떨어지는데, 뭐가 문제인지 모르겠어요”</p><p>지원 공고가 원하는 역량을 먼저 짚고, 내 경험 중 그 역량을 보여 줄 장면을 골라 문항별로 다시 씁니다.</p></article>
+    <article><p class="q">“비전공이라 쓸 경험이 없는 것 같아요”</p><p>전공이 아니어도 아르바이트, 동아리, 현장 경험에서 직무와 이어지는 이야기를 인터뷰로 찾아냅니다.</p></article>
+    <article><p class="q">“마감이 얼마 안 남았어요”</p><p>30분 인터뷰 뒤 2~3일 안에 문항별 자기소개서를 드립니다. 마감일은 상담 때 먼저 알려 주세요.</p></article>
+    <article><p class="q">“서류는 붙었는데 면접이 막막해요”</p><p>내 자기소개서에서 나올 질문 7~9개를 뽑고, 모의 면접 뒤 말투와 시선까지 피드백합니다.</p></article>
   </div>
-  <h3 class="why-t">모든 직무 첨삭이 가능한 이유</h3>
-  <div class="why" id="why"></div>
-  <p class="note">약력과 수치는 취업인사이드 블로그 소개 글(2026년 11월 공지)에서 옮겼습니다.</p>
-</div></section>
-
-<section id="info" class="band"><div class="in">
-  <h2>취업 정보</h2>
-  <p class="lead">채용 공고별 자기소개서 작성법, 기업별 면접 준비 방법, 컨설팅 후기를 모아 둡니다.</p>
-  <div class="tabs" role="tablist">
-    <button type="button" role="tab" id="t-job" aria-selected="true">채용 공고 (자소서 작성법)</button>
-    <button type="button" role="tab" id="t-essay" aria-selected="false">기업별 면접 준비 방법</button>
-    <button type="button" role="tab" id="t-rev" aria-selected="false">컨설팅 후기</button>
-  </div>
-  <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="ps" type="search" placeholder="기업명으로 검색 (예: SK하이닉스, 삼천리)" aria-label="기업명으로 글 검색"></div>
-  <p class="rc" id="rc" aria-live="polite"></p>
-  <div class="posts" id="posts" role="tabpanel"></div>
-  <div class="pg" id="ppg"></div>
-  <p class="note">평소에는 최근 글 30개를 보여 주고, 검색하면 카테고리의 모든 글에서 찾습니다. <a id="allLink" href="https://blog.naver.com/wasgd94"></a></p>
+  <div class="cta" style="margin-top:28px"><a class="btn p" href="#contact">내 상황으로 상담하기</a><a class="btn g fitg" href="#curri">진행 과정 보기</a></div>
 </div></section>
 
 <section id="curri" class="band"><div class="in">
@@ -341,6 +324,47 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
   <dialog id="dlg"><img id="dimg" alt=""><button type="button" class="btn p" id="dclose">닫기</button></dialog>
 </div></section>
 
+<section id="about" class="band"><div class="in">
+  <div class="ab">
+    <div>
+      <h2>수호 컨설턴트를 소개합니다</h2>
+      <p class="lead">인사팀 채용 부서와 상장사 관리팀을 거쳐, 2021년부터 지원자 한 사람 한 사람과 1:1로 자기소개서와 면접을 준비해 왔습니다.</p>
+      <blockquote>“자기소개서는 나를 소개하는 글입니다. 5초 만에 만든 AI 자소서로는 차별성을 낼 수 없습니다.”</blockquote>
+      <p class="ab-p">1인으로 운영해 모든 의뢰를 받지 않습니다. 컨설팅의 질을 지키기 위해 매주 5명만 선정해 진행합니다.</p>
+      <div class="chipset"><span>자소설닷컴 X 취업인사이드</span></div>
+    </div>
+    <ol class="hist" id="hist"></ol>
+  </div>
+  <h3 class="why-t">모든 직무 첨삭이 가능한 이유</h3>
+  <div class="why" id="why"></div>
+  <p class="note">약력과 수치는 취업인사이드 블로그 소개 글(2026년 11월 공지)에서 옮겼습니다.</p>
+</div></section>
+
+<section id="cos" class="band"><div class="in">
+  <div class="coshead"><h2>합격 · 컨설팅 기업 <em>200곳</em> 이상</h2><p>대기업, 공기업, 금융권, 병원, 생산·기술직까지. 서류와 면접을 함께 준비해 합격한 기업들입니다.</p></div>
+</div>
+  <div class="mq" aria-hidden="true"><div class="row" data-r="0"></div><div class="row back" data-r="1"></div><div class="row" data-r="2"></div></div>
+<div class="in">
+  <details class="cl"><summary>전체 기업 보기 · 검색</summary>
+    <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="cq" type="search" placeholder="지원하려는 기업을 검색해 보세요" aria-label="합격 기업 검색"></div>
+    <p class="rc" id="crc"></p>
+    <ul class="cgrid" id="cgrid"></ul>
+  </details>
+  <p class="note">2021년 ~ 2026년 11월 기준, 서류·면접 합격 기업 중 일부입니다.</p>
+</div></section>
+
+<section id="faq" class="band"><div class="in">
+  <h2>자주 묻는 질문</h2>
+  <p class="lead">상담 전에 가장 많이 물어보시는 것들입니다.</p>
+  <div class="faq">
+    <details open><summary>비용은 얼마인가요?</summary><p><mark class="todo">[가격 입력 필요: 자기소개서 과정 / 면접 과정 / 두 과정 함께]</mark></p></details>
+    <details><summary>마감이 며칠 안 남았는데 가능한가요?</summary><p>인터뷰 후 2~3일이면 문항별 자기소개서를 드립니다. 마감일을 상담 첫 메시지에 적어 주시면 가능 여부를 바로 알려 드립니다. <mark class="todo">[최소 며칠 전까지 신청해야 하는지 입력]</mark></p></details>
+    <details><summary>생산직, 공기업, 병원도 되나요?</summary><p>네. 대기업, 공기업, 금융권, 병원, 생산·기술직까지 200곳 이상에서 서류와 면접을 함께 준비했습니다. 지원하려는 회사는 아래 합격 기업 목록에서 검색해 볼 수 있습니다.</p></details>
+    <details><summary>어떻게 진행되나요?</summary><p>카카오톡으로 지원 회사와 문항을 보내 주시면, 약 30분 전화 인터뷰로 경험을 듣습니다. 2~3일 뒤 완성본을 드리고, 필요하면 수정 사항을 반영해 다시 전달합니다.</p></details>
+    <details><summary>왜 매주 5명만 받나요?</summary><p>컨설턴트 1인이 인터뷰부터 작성까지 직접 맡기 때문입니다. AI 도구로 대신 쓰지 않고, 한 사람에게 충분한 시간을 쓰기 위해 인원을 제한합니다.</p></details>
+  </div>
+</div></section>
+
 <section id="contact" class="band"><div class="in">
   <h2>상담 신청</h2>
   <p>궁금한 점이나 지금 준비 상황을 카카오톡 오픈채팅으로 편하게 남겨 주세요. 컨설팅은 매주 5명만 선정해 진행합니다.</p>
@@ -349,6 +373,22 @@ blockquote{margin:0 0 20px;padding:20px 24px;background:var(--soft);border-radiu
   <p class="url" id="kurl">open.kakao.com/o/sb9z4aMi</p>
 </div></section>
 
+<section id="info" class="band"><div class="in">
+  <h2>취업 정보</h2>
+  <p class="lead">채용 공고별 자기소개서 작성법, 기업별 면접 준비 방법, 컨설팅 후기를 모아 둡니다.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-job" aria-selected="true">채용 공고 (자소서 작성법)</button>
+    <button type="button" role="tab" id="t-essay" aria-selected="false">기업별 면접 준비 방법</button>
+    <button type="button" role="tab" id="t-rev" aria-selected="false">컨설팅 후기</button>
+  </div>
+  <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="ps" type="search" placeholder="기업명으로 검색 (예: SK하이닉스, 삼천리)" aria-label="기업명으로 글 검색"></div>
+  <p class="rc" id="rc" aria-live="polite"></p>
+  <div class="posts" id="posts" role="tabpanel"></div>
+  <div class="pg" id="ppg"></div>
+  <p class="note">평소에는 최근 글 30개를 보여 주고, 검색하면 카테고리의 모든 글에서 찾습니다. <a id="allLink" href="https://blog.naver.com/wasgd94"></a></p>
+</div></section>
+
+<a class="sticky" href="https://open.kakao.com/o/sb9z4aMi" id="stk">카카오톡으로 상담하기</a>
 <footer class="band" style="padding-block:28px"><div class="in"><span>취업인사이드</span><span><a href="https://blog.naver.com/wasgd94/223131984412">블로그</a> · <a href="https://open.kakao.com/o/sb9z4aMi">카카오톡 오픈채팅</a></span></div></footer>
 
 <script>
@@ -428,6 +468,7 @@ if('IntersectionObserver' in window&&!RM){
   const cto=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cto.unobserve(e.target);const el=e.target,to=+el.dataset.to,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=Math.round(to*(1-(1-k)**3));el.textContent=v.toLocaleString('ko-KR');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
   document.querySelectorAll('.cnt').forEach(el=>cto.observe(el));
 }
+const stk=$('stk');if(stk&&'IntersectionObserver' in window){const vis=new Set();const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));stk.classList.toggle('hide',vis.size>0)});['hero','contact'].forEach(id=>so.observe($(id)))}
 const dlg=$('dlg');
 $('revs').addEventListener('click',e=>{const b=e.target.closest('.cap');if(!b)return;$('dimg').src=b.dataset.img;$('dimg').alt=b.getAttribute('aria-label');try{dlg.showModal()}catch(x){dlg.setAttribute('open','')}});
 $('dclose').addEventListener('click',()=>dlg.close());
