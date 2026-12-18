@@ -122,6 +122,7 @@ section{padding:110px 0;position:relative;overflow:hidden}
 @keyframes glow{50%{box-shadow:inset 0 0 0 3px transparent}}
 .inq h3{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.35}
 .inq p{color:#c8cee1;margin-top:14px;font-size:17px}
+.inq .inq-note{margin-top:22px;padding:14px 18px;border-left:4px solid var(--yel);background:rgba(255,255,255,.06);border-radius:0 12px 12px 0;font-size:15px;color:#e6e9f3}
 .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,206,58,.15);color:var(--yel);font-weight:700;padding:8px 16px;border-radius:99px;margin-bottom:18px;font-size:14px}
 .live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
@@ -133,6 +134,7 @@ section{padding:110px 0;position:relative;overflow:hidden}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .rimg{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(22,32,74,.08);max-height:620px;position:relative;transition:max-height .6s ease}
 .rimg.open{max-height:4000px}
+.rgrid.open{grid-template-columns:1fr;max-width:720px;margin:0 auto}
 .rimg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#fff);transition:opacity .3s}
 .rimg.open::after{opacity:0}
 .more{display:block;margin:28px auto 0;font:inherit;font-weight:700;background:none;border:none;color:var(--navy);font-size:16px;cursor:pointer;text-decoration:underline}
@@ -282,6 +284,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
       <span class="live">지금도 소통 중</span>
       <h3>지금 이 순간에도<br><span class="hl"><b data-count="900" data-suffix="명 이상">0명 이상</b></span>과 소통하고 있습니다</h3>
       <p>자소서 첨삭 · 서류 · 면접 상담방에서<br>지금도 멘티들과 실시간으로 이야기 나누고 있습니다.<br>합격 소식도 계속 이어지고 있습니다.</p>
+      <p class="inq-note">카톡 오픈채팅방은 300명 정원이라 여러 방을 운영합니다.<br>실제 컨설팅은 <b class="hl">1:1로</b> 진행합니다.</p>
     </div>
   </div>
 </section>
@@ -387,7 +390,7 @@ document.querySelectorAll(".rtabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".rpane.act .rv").forEach(x=>x.classList.add("on"));
 });
 const more=document.getElementById("more");let open=false;
-more.onclick=()=>{open=!open;document.querySelectorAll(".rimg").forEach(x=>x.classList.toggle("open",open));more.textContent=open?"접기 ▴":"후기 전체 펼쳐보기 ▾"};
+more.onclick=()=>{open=!open;document.querySelectorAll(".rimg,.rgrid").forEach(x=>x.classList.toggle("open",open));more.textContent=open?"접기 ▴":"후기 전체 펼쳐보기 ▾"};
 
 // form → copy → open kakao
 const toast=document.getElementById("toast");
