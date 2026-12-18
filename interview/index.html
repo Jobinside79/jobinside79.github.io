@@ -367,11 +367,19 @@ const CASES=[["면접 컨설팅","제조장비직(Maint) 신입","앰코테크�
 ["면접 컨설팅","6급 신규직원 채용","NH농협은행 최종합격"],
 ["면접 컨설팅","면접일 임박 · 급하게 의뢰","SK하이닉스 최종합격"],
 ["면접 컨설팅","재직 중 이직 · 면접 3일 전","공공기관 최종합격"],
-["면접 컨설팅","이직 준비 · 면접 경험 부족","원하던 회사로 이직 성공"]];
+["면접 컨설팅","이직 준비 · 면접 경험 부족","원하던 회사로 이직 성공"],
+["면접 컨설팅","생산기술직","HD현대 조선3사 최종합격"],
+["면접 컨설팅","1차 면접","KT&G 1차 면접 통과"],
+["면접 컨설팅","점포영업관리","현대해상 면접 합격"],
+["면접 컨설팅","공공기관","LH 한국토지주택공사 면접 합격"],
+["면접 컨설팅","보안검색","인천국제공항보안 최종합격"],
+["합격 후기","영업관리","교보생명 최종합격"],
+["합격 후기","기술 정규직","현대트랜시스 합격"],
+["합격 후기","온산제련소 귀금속팀","고려아연 합격"]];
 const cases=document.getElementById("cases"),mq=document.getElementById("mq");
 CASES.forEach((c,i)=>{
   const d=document.createElement("div");d.className="case rv d"+(i%2+1);
-  d.innerHTML=`<span class="p">${c[0]}</span><div class="s">${c[1]}</div><div class="r ${c[2].includes("최종")?"red":""}">${c[2]}</div>`;
+  d.innerHTML=`<span class="p">${c[0]}</span><div class="s">${c[1]}</div><div class="r ${/합격|통과/.test(c[2])?"red":""}">${c[2]}</div>`;
   cases.appendChild(d);
 });
 const chips=CASES.map(c=>`<span>${c[1]} → <b>${c[2]}</b></span>`).join("");
