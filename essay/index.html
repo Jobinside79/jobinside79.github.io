@@ -153,6 +153,10 @@ section{padding:110px 0;position:relative;overflow:hidden}
 .submit img{width:40px;height:40px;border-radius:10px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,206,58,.6)}70%{box-shadow:0 0 0 18px rgba(255,206,58,0)}100%{box-shadow:0 0 0 0 rgba(255,206,58,0)}}
 .hint{text-align:center;color:var(--sub);font-size:14px;margin-top:14px}
+.copied{margin-top:22px;background:var(--bg);border-radius:18px;padding:20px}
+.copied-msg{font-weight:700;color:var(--navy);margin-bottom:10px}
+.copied textarea{width:100%;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:12px;resize:none;background:#fff;color:var(--ink)}
+.openchat{display:block;text-align:center;margin-top:12px;background:var(--navy);color:var(--yel);font-weight:800;padding:14px;border-radius:99px;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:16px 24px;border-radius:16px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .4s;z-index:9;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 .fab{position:fixed;right:20px;bottom:20px;z-index:8;display:flex;align-items:center;gap:10px;background:var(--yel);color:var(--navy);font-weight:800;padding:12px 18px 12px 12px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(120px);transition:transform .4s}
@@ -327,6 +331,11 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
       </div>
       <button class="submit" type="submit"><img src="img/kakaotalk.png" alt="">내용 복사하고 오픈카톡 상담하기 →</button>
       <p class="hint">클릭 시 1:1 채팅방으로 이동합니다. 채팅창에 붙여넣기만 하면 상담이 시작됩니다.</p>
+      <div class="copied" id="copied" hidden>
+        <p class="copied-msg"></p>
+        <textarea id="copied-text" readonly rows="7"></textarea>
+        <a class="openchat" href="https://open.kakao.com/o/sb9z4aMi" target="_blank" rel="noopener">오픈카톡 채팅방 열기 →</a>
+      </div>
     </form>
   </div>
 </section>
@@ -395,18 +404,29 @@ more.onclick=()=>{open=!open;document.querySelectorAll(".rimg,.rgrid").forEach(x
 // form → copy → open kakao
 const toast=document.getElementById("toast");
 function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("show"),3800)}
-document.getElementById("form").addEventListener("submit",async e=>{
+function copySync(text){
+  const t=document.createElement("textarea");
+  t.value=text;t.setAttribute("readonly","");
+  t.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+  document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);
+  let ok=false;try{ok=document.execCommand("copy")}catch(_){}
+  t.remove();return ok;
+}
+const copied=document.getElementById("copied"),copiedText=document.getElementById("copied-text");
+document.getElementById("form").addEventListener("submit",e=>{
   e.preventDefault();
   const f=e.target,miss=[...f.querySelectorAll("[required]")].filter(i=>!i.value.trim());
   if(miss.length){miss[0].focus();say("'"+miss[0].name+"' 항목을 적어주세요.");return}
   const lines=["[취업인사이드 상담 신청]",...[...f.elements].filter(i=>i.name).map(i=>`${i.name}: ${i.value.trim()||"-"}`)];
   const text=lines.join("\n");
-  const win=window.open(KAKAO,"_blank");
-  try{await navigator.clipboard.writeText(text)}catch(_){
-    const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();
-  }
-  say("내용이 복사됐어요! 채팅방에 붙여넣어 보내주세요.");
-  if(!win)location.href=KAKAO;
+  // 1) 채팅방을 열기 전에, 페이지에 포커스가 있을 때 먼저 복사합니다.
+  let ok=copySync(text);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).catch(()=>{})}
+  // 2) 복사한 내용을 화면에도 보여줘서, 혹시 복사가 안 된 기기에서도 직접 복사할 수 있게 합니다.
+  copiedText.value=text;copied.hidden=false;
+  copied.querySelector(".copied-msg").textContent=ok?"✔ 아래 내용이 복사됐어요. 채팅방에 붙여넣어 보내주세요.":"아래 내용을 길게 눌러 복사한 뒤, 채팅방에 붙여넣어 주세요.";
+  if(ok){say("내용이 복사됐어요! 채팅방에 붙여넣어 보내주세요.");window.open(KAKAO,"_blank")}
+  else{copiedText.focus();copiedText.select();say("내용을 복사한 뒤 '오픈카톡 채팅방 열기'를 눌러주세요.")}
 });
 </script>
 </body>
