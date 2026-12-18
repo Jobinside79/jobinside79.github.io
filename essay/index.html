@@ -137,7 +137,9 @@ section{padding:110px 0;position:relative;overflow:hidden}
 .rgrid.open{grid-template-columns:1fr;max-width:720px;margin:0 auto}
 .rimg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#fff);transition:opacity .3s}
 .rimg.open::after{opacity:0}
-.more{display:block;margin:28px auto 0;font:inherit;font-weight:700;background:none;border:none;color:var(--navy);font-size:16px;cursor:pointer;text-decoration:underline}
+.rnote{text-align:center;color:var(--sub);font-size:14px;margin-top:26px}
+.rnote a{color:var(--navy);font-weight:700}
+.more{display:block;margin:12px auto 0;font:inherit;font-weight:700;background:none;border:none;color:var(--navy);font-size:16px;cursor:pointer;text-decoration:underline}
 .rpane{display:none}.rpane.act{display:block}
 
 /* form */
@@ -321,6 +323,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
         <div class="rimg rv r"><img src="img/review_soomgo2.jpg" alt="숨고 후기 2" loading="lazy"></div>
       </div>
     </div>
+    <p class="rnote">✔ 모든 후기는 멘티분들이 직접 작성한 실제 후기입니다. <a href="https://blog.naver.com/wasgd94" target="_blank" rel="noopener">블로그</a>와 <a href="https://soomgo.com/profile/users/4882228" target="_blank" rel="noopener">숨고</a>에서 작성자와 작성 시간까지 확인하실 수 있습니다.</p>
     <button class="more" id="more">후기 전체 펼쳐보기 ▾</button>
   </div>
 </section>
