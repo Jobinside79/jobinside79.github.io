@@ -533,14 +533,19 @@ document.getElementById("recopy").addEventListener("click",()=>{
     else{copiedText.focus();copiedText.select();say("내용을 길게 눌러 직접 복사해 주세요.")}
   });
 });
-// '상담 신청' 링크: 후기 이미지가 늦게 로드되며 위치가 밀려도 신청 폼에 정확히 멈추도록 보정
 (function(){
-  const ap=document.getElementById("apply");let until=0;
-  const go=()=>scrollTo({top:ap.getBoundingClientRect().top+scrollY,behavior:"instant"});
-  document.querySelectorAll('a[href="#apply"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();until=Date.now()+3000;go();history.replaceState(null,"","#apply")}));
-  if(window.ResizeObserver)new ResizeObserver(()=>{if(Date.now()<until)go()}).observe(document.body);
-  ["touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{until=0},{passive:true}));
-  if(location.hash==="#apply"){until=Date.now()+3000;addEventListener("load",go)}
+  // 페이지 안 이동 링크: 이미지가 늦게 로드되며 위치가 밀려도 목표 위치에 정확히 멈추도록 고정
+  const H=document.documentElement,OFF=0;let el=null,until=0,tm=0;
+  const go=()=>{if(!el)return;window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-OFF))};
+  const stop=()=>{until=0;el=null;H.style.scrollBehavior="";clearInterval(tm)};
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);const t=id&&document.getElementById(id);if(!t)return;
+    e.preventDefault();el=t;until=Date.now()+6000;H.style.scrollBehavior="auto";go();
+    if(history.replaceState)history.replaceState(null,"","#"+id);
+    clearInterval(tm);tm=setInterval(()=>{if(Date.now()>until)stop();else go()},150);
+  });
+  document.addEventListener("load",()=>{if(Date.now()<until)go()},true);
+  ["touchmove","wheel"].forEach(ev=>addEventListener(ev,stop,{passive:true}));
 })();
 </script>
 </body>
