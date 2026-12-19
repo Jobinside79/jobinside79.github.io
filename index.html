@@ -296,6 +296,15 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none}
+.course .btn.go{position:relative;min-height:62px;padding:0 34px 0 30px;font-size:19px;font-weight:700;border-radius:14px;box-shadow:0 10px 24px rgba(255,107,74,.35);animation:goPulse 2.2s ease-in-out infinite;transition:transform .2s,box-shadow .2s}
+.course .btn.go::after{content:"→";display:inline-block;margin-left:4px;animation:goArrow 1.2s ease-in-out infinite}
+.course .btn.go:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 32px rgba(255,107,74,.45);animation-play-state:paused}
+.course .btn.go .tap{position:absolute;right:-14px;bottom:-22px;font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));animation:tap 1.6s ease-in-out infinite}
+@keyframes goPulse{0%,100%{box-shadow:0 10px 24px rgba(255,107,74,.35),0 0 0 0 rgba(255,107,74,.5)}60%{box-shadow:0 10px 24px rgba(255,107,74,.35),0 0 0 14px rgba(255,107,74,0)}}
+@keyframes goArrow{50%{transform:translateX(6px)}}
+@keyframes tap{0%,100%{transform:translate(0,0)}40%{transform:translate(-8px,-8px)}55%{transform:translate(-8px,-8px) scale(.88)}70%{transform:translate(-8px,-8px)}}
+@media(max-width:600px){.course .btn.go{align-self:stretch;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.course .btn.go,.course .btn.go::after,.course .btn.go .tap{animation:none}}
 </style>
 </head>
 <body>
@@ -395,14 +404,14 @@ img{-webkit-user-drag:none}
       <h3>자기소개서 과정</h3>
       <p>한 번의 인터뷰로 경험을 끌어내, 제출할 수 있는 자기소개서로 완성합니다.</p>
       <ol class="cs"><li><b>지원 기업·직무 분석</b><span>채용 공고와 과거 경험을 어떤 키워드로 쓸지 정합니다.</span></li><li><b>전화 인터뷰로 경험 발췌</b><span>40분 이내, 경험을 듣고 직무에 맞는 질문을 이어 갑니다.</span></li><li><b>문항별 자기소개서 완성</b><span>인터뷰 후 2~3일. 필요하면 수정 사항을 반영해 다시 전달합니다.</span></li></ol>
-      <a class="btn p" href="essay/" id="lk-essay">자기소개서 과정 자세히 보기</a>
+      <a class="btn p go" href="essay/" id="lk-essay">자기소개서 과정 자세히 보기<span class="tap" aria-hidden="true">👆</span></a>
     </article>
     <article class="course">
       <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 12h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-10 8v-8H6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#14234d" transform="translate(2 0)"/><path d="M58 28H50v8a8 8 0 0 1-8 8H30v2a6 6 0 0 0 6 6h12l8 6v-6h2a6 6 0 0 0 6-6V34a6 6 0 0 0-6-6z" fill="#ff6b4a"/></svg>
       <h3>면접 과정</h3>
       <p>제출한 자기소개서를 바탕으로, 나에게 맞는 질문과 답변을 준비합니다.</p>
       <ol class="cs"><li><b>지원자·기업 분석</b><span>주신 정보로 핵심 키워드를 정리합니다.</span></li><li><b>예상 질문 7~9개 추출</b><span>자기소개서 기반의 맞춤형 질문을 만듭니다.</span></li><li><b>모의 면접 후 피드백</b><span>말투와 시선까지 어떻게 개선할지 바로 알려 드립니다.</span></li><li><b>A4 3장 추천 답변 전달</b><span>약 5시간 작업해, 내 경험이 담긴 답변과 피드백 파일을 드립니다.</span></li></ol>
-      <a class="btn p" href="interview/" id="lk-interview">면접 과정 자세히 보기</a>
+      <a class="btn p go" href="interview/" id="lk-interview">면접 과정 자세히 보기<span class="tap" aria-hidden="true">👆</span></a>
     </article>
   </div>
   <p class="note">단계는 취업인사이드 블로그 소개 글의 커리큘럼 안내를 옮긴 것입니다. 버튼을 누르면 과정별 자세한 안내로 이동합니다.</p>
