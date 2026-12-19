@@ -236,6 +236,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 .inq.req{margin-top:90px;grid-template-columns:1fr 1fr}
 .inq.req .shot{max-width:440px;justify-self:center}
 @media (max-width:760px){.inq.req{margin-top:60px;grid-template-columns:1fr}.inq.req .shot{order:2}}
+.copied-tip{font-size:13.5px;color:var(--sub,#5d667a);margin-top:10px;line-height:1.55}.copied-tip b{color:var(--navy)}
 .copied-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.copied-btns .openchat{margin-top:0;flex:1}
 .recopy{font:inherit;font-weight:700;font-size:15px;padding:12px 18px;border-radius:99px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
 </style>
@@ -410,7 +411,8 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
       <div class="copied" id="copied" hidden>
         <p class="copied-msg"></p>
         <textarea id="copied-text" readonly rows="8"></textarea>
-        <div class="copied-btns"><button type="button" class="recopy" id="recopy">📋 다시 복사</button><a class="openchat" href="https://open.kakao.com/o/sb9z4aMi" target="_blank" rel="noopener">오픈카톡 채팅방 열기 →</a></div>
+        <div class="copied-btns"><a class="openchat" id="openchat" href="https://open.kakao.com/o/sb9z4aMi" target="_blank" rel="noopener">💬 오픈카톡 채팅방 열기 →</a><button type="button" class="recopy" id="recopy">📋 다시 복사</button></div>
+        <p class="copied-tip">채팅방에서 입력창을 길게 눌러 <b>붙여넣기</b> 하면 끝! 붙여넣기가 안 되면 위 내용을 길게 눌러 직접 복사해 주세요.</p>
       </div>
     </form>
   </div>
@@ -494,44 +496,52 @@ function copyFallback(text){
   document.body.appendChild(t);
   const r=document.createRange();r.selectNodeContents(t);
   const s=getSelection();s.removeAllRanges();s.addRange(r);
-  t.focus();t.setSelectionRange(0,text.length);
+  t.focus({preventScroll:true});t.setSelectionRange(0,text.length);
   let ok=false;try{ok=document.execCommand("copy")}catch(_){}
-  s.removeAllRanges();t.remove();return ok;
+  s.removeAllRanges();t.blur();t.remove();return ok;
 }
-async function copyText(text){
-  // 1순위: Clipboard API — 복사가 실제로 끝난 뒤에만 성공으로 봅니다.
+// 복사는 버튼을 누른 그 순간(사용자 동작 안)에 두 가지 방법을 동시에 실행합니다.
+// 카카오톡·인스타 앱 안의 브라우저는 Clipboard API가 응답 없이 멈추는 경우가 있어 시간 제한을 둡니다.
+function copyNow(text){
+  let api=Promise.resolve(false);
   if(navigator.clipboard&&window.isSecureContext){
-    try{await navigator.clipboard.writeText(text);return "sure"}catch(_){}
+    try{api=Promise.race([navigator.clipboard.writeText(text).then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),1500))])}catch(_){}
   }
-  // 2순위: 예전 방식 — 일부 폰은 성공이라 답해도 실제로는 복사가 안 될 수 있습니다.
-  return copyFallback(text)?"maybe":"fail";
+  const legacy=copyFallback(text);
+  return api.then(ok=>ok||legacy);
 }
 const copied=document.getElementById("copied"),copiedText=document.getElementById("copied-text"),copiedMsg=copied.querySelector(".copied-msg");
 let lastText="";
-function showPanel(msg){copiedText.value=lastText;copiedMsg.textContent=msg;copied.hidden=false;copied.scrollIntoView({behavior:"smooth",block:"center"})}
-document.getElementById("form").addEventListener("submit",async e=>{
+function showPanel(msg,scroll){copiedText.value=lastText;copiedMsg.textContent=msg;copied.hidden=false;if(scroll)copied.scrollIntoView({behavior:"smooth",block:"center"})}
+const MSG_OK="✔ 신청 내용이 복사됐어요. 아래 버튼으로 채팅방을 열고 붙여넣기 해 주세요.";
+const MSG_NO="이 브라우저는 자동 복사가 안 돼요. 아래 내용을 길게 눌러 '전체 선택 → 복사'한 뒤 채팅방을 열어 주세요.";
+document.getElementById("form").addEventListener("submit",e=>{
   e.preventDefault();
   const f=e.target,miss=[...f.querySelectorAll("[required]")].filter(i=>!i.value.trim());
   if(miss.length){miss[0].focus();say("'"+miss[0].name+"' 항목을 적어주세요.");return}
   const lines=["[취업인사이드 상담 신청]",...[...f.elements].filter(i=>i.name).map(i=>`${i.name}: ${i.value.trim()||"-"}`)];
   lastText=lines.join("\n");
-  const res=await copyText(lastText);
-  if(res==="sure"){
-    // 복사가 확실히 끝났을 때만 채팅방으로 이동합니다.
-    showPanel("✔ 내용이 복사됐어요. 채팅방에서 길게 눌러 붙여넣기 해 주세요.");
-    say("복사 완료! 잠시 후 채팅방으로 이동합니다.");
-    setTimeout(()=>{location.href=KAKAO},900);
-  }else{
-    // 복사를 확인할 수 없으면 이동하지 않고, 화면에서 직접 복사할 수 있게 합니다.
-    showPanel("아래 내용을 길게 눌러 '전체 선택 → 복사'한 뒤, 채팅방 열기를 눌러 주세요.");
-    say("아래 내용을 복사한 뒤 '오픈카톡 채팅방 열기'를 눌러 주세요.");
-  }
+  const done=copyNow(lastText);          // await 전에 바로 실행 (사용자 동작 유지)
+  showPanel("복사하는 중…",true);
+  done.then(ok=>{showPanel(ok?MSG_OK:MSG_NO,false);say(ok?"복사 완료! '오픈카톡 채팅방 열기'를 눌러 주세요.":"아래 내용을 직접 복사해 주세요.")});
 });
-document.getElementById("recopy").addEventListener("click",async()=>{
-  const res=await copyText(lastText);
-  if(res==="sure"||res==="maybe"){say("다시 복사했어요. 채팅방에 붙여넣어 주세요.")}
-  else{copiedText.focus();copiedText.select();say("내용을 길게 눌러 직접 복사해 주세요.")}
+// 채팅방 열기를 누를 때도 한 번 더 복사 (링크 이동은 그대로 진행)
+document.getElementById("openchat").addEventListener("click",()=>{if(lastText)copyNow(lastText)});
+document.getElementById("recopy").addEventListener("click",()=>{
+  copyNow(lastText).then(ok=>{
+    if(ok){say("다시 복사했어요. 채팅방에 붙여넣어 주세요.")}
+    else{copiedText.focus();copiedText.select();say("내용을 길게 눌러 직접 복사해 주세요.")}
+  });
 });
+// '상담 신청' 링크: 후기 이미지가 늦게 로드되며 위치가 밀려도 신청 폼에 정확히 멈추도록 보정
+(function(){
+  const ap=document.getElementById("apply");let until=0;
+  const go=()=>scrollTo({top:ap.getBoundingClientRect().top+scrollY,behavior:"instant"});
+  document.querySelectorAll('a[href="#apply"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();until=Date.now()+3000;go();history.replaceState(null,"","#apply")}));
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(Date.now()<until)go()}).observe(document.body);
+  ["touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{until=0},{passive:true}));
+  if(location.hash==="#apply"){until=Date.now()+3000;addEventListener("load",go)}
+})();
 </script>
 </body>
 </html>
