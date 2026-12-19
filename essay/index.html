@@ -555,6 +555,9 @@ document.getElementById("recopy").addEventListener("click",()=>{
   });
   document.addEventListener("load",()=>{if(Date.now()<until)go()},true);
   ["touchmove","wheel"].forEach(ev=>addEventListener(ev,stop,{passive:true}));
+  // 다른 페이지에서 #apply 로 들어온 경우에도 신청 폼에 고정
+  const h=location.hash.slice(1),ht=h&&document.getElementById(h);
+  if(ht){el=ht;until=Date.now()+6000;H.style.scrollBehavior="auto";go();tm=setInterval(()=>{if(Date.now()>until)stop();else go()},150)}
 })();
 </script>
 </body>
