@@ -237,6 +237,20 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 .nw-fl{position:absolute;font-size:26px;opacity:0;bottom:-30px;animation:rise 6s linear infinite;z-index:-1;pointer-events:none}
 @keyframes rise{10%{opacity:.55}80%{opacity:.35}100%{opacity:0;transform:translateY(-320px) rotate(12deg)}}
 @media (max-width:760px){.topbar .home{display:none}.nav a{padding:8px 13px;font-size:14px}.nextwin{margin-top:50px;padding:36px 18px 40px}}
+.howto{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px;padding:0}
+.howto li{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px 12px;text-align:center;font-size:13px;line-height:1.45;color:var(--ink)}
+.howto li b{color:var(--navy)}.howto li em{font-style:normal;font-weight:800;color:var(--navy)}
+.howto .mk{position:relative;height:58px;margin:0 auto 8px;width:88%;background:var(--bg);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.howto .pf{font-size:15px}.howto .join{background:var(--yel);color:var(--navy);font-weight:800;font-size:11px;border-radius:99px;padding:4px 8px;white-space:nowrap;animation:hjoin 1.6s infinite}
+.howto .bar{position:absolute;left:8%;right:8%;bottom:9px;height:16px;background:#fff;border:1.5px solid var(--line);border-radius:99px}
+.howto .cur{position:absolute;left:9px;top:2px;width:1.5px;height:9px;background:var(--navy);animation:hblink 1s steps(1) infinite}
+.howto .fg{position:absolute;left:44%;bottom:-6px;font-size:20px;animation:hpress 1.6s infinite}
+.howto .pop{position:absolute;top:7px;left:50%;transform:translateX(-50%);background:#2b2f3a;color:#fff;font-size:11px;font-weight:700;border-radius:7px;padding:4px 9px;white-space:nowrap;animation:hpop 1.6s infinite}
+@keyframes hjoin{0%,60%,100%{transform:scale(1)}75%{transform:scale(.9)}}
+@keyframes hblink{50%{opacity:0}}
+@keyframes hpress{0%,100%{transform:translateY(0)}40%,80%{transform:translateY(-4px) scale(.92)}}
+@keyframes hpop{0%,25%{opacity:0;transform:translate(-50%,4px)}40%,100%{opacity:1;transform:translate(-50%,0)}}
+.copied-lb{font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 6px}
 .copied-tip{font-size:13.5px;color:var(--sub,#5d667a);margin-top:10px;line-height:1.55}.copied-tip b{color:var(--navy)}
 .copied-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.copied-btns .openchat{margin-top:0;flex:1}
 .recopy{font:inherit;font-weight:700;font-size:15px;padding:12px 18px;border-radius:99px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
@@ -405,9 +419,15 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
       <p class="hint">클릭 시 1:1 채팅방으로 이동합니다. 채팅창에 붙여넣기만 하면 상담이 시작됩니다.</p>
       <div class="copied" id="copied" hidden>
         <p class="copied-msg"></p>
-        <textarea id="copied-text" rows="7"></textarea>
+        <ol class="howto" aria-label="채팅방에서 붙여넣는 방법">
+          <li><div class="mk"><span class="join">참여하기</span></div><b>①</b> 프로필 고르고<br><em>참여하기</em></li>
+          <li><div class="mk"><span class="bar"><i class="cur"></i></span><span class="fg">👆</span></div><b>②</b> 입력창을<br><em>1초 꾹</em> 누르기</li>
+          <li><div class="mk"><span class="pop">붙여넣기</span><span class="bar"></span></div><b>③</b> <em>붙여넣기</em> 누르고<br>전송</li>
+        </ol>
         <div class="copied-btns"><a class="openchat" id="openchat" href="https://open.kakao.com/o/sb9z4aMi" target="_blank" rel="noopener">💬 오픈카톡 채팅방 열기 →</a><button type="button" class="recopy" id="recopy">📋 다시 복사</button></div>
-        <p class="copied-tip">채팅방에서 입력창을 길게 눌러 <b>붙여넣기</b> 하면 끝! 붙여넣기가 안 되면 위 내용을 길게 눌러 직접 복사해 주세요.</p>
+        <p class="copied-tip">💡 키보드 위에 복사한 내용이 바로 뜨면 그걸 눌러도 돼요.<br>붙여넣기가 어려우면 <b>"상담 신청"</b>이라고만 보내 주세요. 필요한 내용은 제가 순서대로 여쭤볼게요.</p>
+        <p class="copied-lb">복사된 내용 (안 되면 길게 눌러 직접 복사)</p>
+        <textarea id="copied-text" rows="7"></textarea>
       </div>
     </form>
   </div>
@@ -501,8 +521,8 @@ function copyNow(text){
 }
 const copied=document.getElementById("copied"),copiedText=document.getElementById("copied-text"),copiedMsg=copied.querySelector(".copied-msg");
 let lastText="";
-function showPanel(msg,scroll){copiedText.value=lastText;copiedMsg.textContent=msg;copied.hidden=false;if(scroll)copied.scrollIntoView({behavior:"smooth",block:"center"})}
-const MSG_OK="✔ 신청 내용이 복사됐어요. 아래 버튼으로 채팅방을 열고 붙여넣기 해 주세요.";
+function showPanel(msg,scroll){copiedText.value=lastText;copiedMsg.textContent=msg;copied.hidden=false;if(scroll)window.scrollTo(0,copied.getBoundingClientRect().top+window.pageYOffset-80)}
+const MSG_OK="✔ 신청 내용이 복사됐어요! 채팅방에서 이렇게만 하면 끝이에요.";
 const MSG_NO="이 브라우저는 자동 복사가 안 돼요. 아래 내용을 길게 눌러 '전체 선택 → 복사'한 뒤 채팅방을 열어 주세요.";
 document.getElementById("form").addEventListener("submit",e=>{
   e.preventDefault();
