@@ -289,7 +289,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 </section>
 
 <!-- 3. PROBLEM -->
-<section class="soft">
+<section class="soft" id="problem">
   <div class="wrap">
     <div class="head rv"><span class="tag">면접 준비의 함정</span><h2>면접 기출,<br>외우기만 하면 될까요?</h2></div>
     <div class="two">
@@ -301,7 +301,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 </section>
 
 <!-- 4. COMPARE -->
-<section>
+<section id="compare">
   <div class="wrap">
     <div class="head rv"><span class="tag">왜 한 번이면 충분할까</span><h2>1번의 모의면접으로<br>모든 것을 준비합니다</h2></div>
     <div class="three">
@@ -314,7 +314,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 </section>
 
 <!-- 5. RECOMMEND -->
-<section class="soft">
+<section class="soft" id="recommend">
   <div class="wrap">
     <div class="head rv"><span class="tag">추천 대상</span><h2>이런 분들께 적극 추천합니다</h2></div>
     <div class="checks">
@@ -328,7 +328,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 </section>
 
 <!-- 6. PROCESS -->
-<section class="dark">
+<section class="dark" id="process">
   <div class="wrap">
     <div class="head rv"><span class="tag">면접 합격 프로세스</span><h2>체계적인 5단계 커리큘럼</h2></div>
     <div class="steps" id="steps"><div class="bar"></div>
@@ -342,7 +342,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 </section>
 
 <!-- 7. CASES -->
-<section>
+<section id="cases">
   <div class="wrap">
     <div class="head rv"><span class="tag">실제 합격 사례</span><h2>준비한 만큼,<br>면접에서 보여주세요</h2></div>
     <div class="marquee"><div class="track" id="mq"></div></div>
@@ -351,7 +351,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 </section>
 
 <!-- 8. INQUIRY KAKAO -->
-<section class="dark">
+<section class="dark" id="inquiry">
   <div class="wrap inq">
     <div class="shot rv l"><img src="img/inquiry_kakao.jpg" alt="취업인사이드 자소서 첨삭, 서류 면접, 컨설팅 오픈채팅방 목록"></div>
     <div class="rv r">
@@ -373,7 +373,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 </section>
 
 <!-- 9. REVIEWS -->
-<section class="soft">
+<section class="soft" id="reviews">
   <div class="wrap">
     <div class="head rv"><span class="tag">100% 리얼 멘티 후기</span><h2>실제 후기로 확인하세요</h2><p>의뢰자분들께 직접 받은 면접 컨설팅 후기입니다.</p></div>
     <div class="rtabs rv">
@@ -569,6 +569,119 @@ document.getElementById("recopy").addEventListener("click",()=>{
   // 다른 페이지에서 #apply 로 들어온 경우에도 신청 폼에 고정
   const h=location.hash.slice(1),ht=h&&document.getElementById(h);
   if(ht){el=ht;until=Date.now()+6000;H.style.scrollBehavior="auto";go();tm=setInterval(()=>{if(Date.now()>until)stop();else go()},150)}
+})();
+</script>
+<!-- MOBILE MENU (모바일 전용 왼쪽 위 메뉴 · PC에서는 보이지 않음) -->
+<style>
+.mn-btn,.mn-brand{display:none}
+@media(max-width:760px){
+  .mn-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;width:42px;height:42px;margin-left:-8px;border:0;background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mn-btn i{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
+  .mn-hide-m{display:none!important}
+  .mn-brand{display:block;color:#fff;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto;white-space:nowrap}
+}
+.mn{position:fixed;inset:0;z-index:100;visibility:hidden;font-family:inherit;letter-spacing:-.01em}
+.mn.open{visibility:visible}
+.mn-dim{position:absolute;inset:0;background:rgba(10,16,40,.45);opacity:0;transition:opacity .25s}
+.mn.open .mn-dim{opacity:1}
+.mn-panel{position:absolute;top:0;left:0;bottom:0;width:min(88vw,400px);background:#fff;color:#16204a;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateX(-100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:14px 24px 40px;box-shadow:8px 0 30px rgba(0,0,0,.15)}
+.mn.open .mn-panel{transform:none}
+.mn-x{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#16204a;font-size:30px;line-height:1;cursor:pointer}
+.mn-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mn-cta a{display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;font-weight:800;font-size:15.5px;text-decoration:none;border:2px solid #16204a}
+.mn-cta a.p{background:#16204a;color:#fff}.mn-cta a.o{background:#fff;color:#16204a}
+.mn-sub{font-size:14px;color:#5d667a;margin:12px 0 0}.mn-sub b{color:#16204a}
+.mn-list{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #e2e5ee}
+.mn-list>li>a,.mn-list>li>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 0;border:0;background:none;font:inherit;font-size:19px;font-weight:700;color:#16204a;text-decoration:none;text-align:left;cursor:pointer}
+.mn-list>li>button::after{content:"";width:9px;height:9px;border-right:2px solid #16204a;border-bottom:2px solid #16204a;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;margin-right:6px}
+.mn-list>li.on>button::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.mn-list .hot{color:#e8543c}
+.mn-acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}
+.mn-list>li.on .mn-acc{grid-template-rows:1fr}
+.mn-acc>ul{overflow:hidden;list-style:none;margin:0;padding:0 0 0 2px}
+.mn-acc a{display:block;padding:9px 0;font-size:16px;color:#4a5168;text-decoration:none}
+.mn-acc li:last-child a{padding-bottom:14px}
+.mn-acc a.go{color:#16204a;font-weight:700}
+.mn-foot{margin-top:18px;padding-top:18px;border-top:1px solid #e2e5ee;display:flex;flex-wrap:wrap;gap:6px 18px}
+.mn-foot a{font-size:14.5px;color:#5d667a;text-decoration:none}
+.mn-foot a.k{color:#16204a;font-weight:700}
+html.mn-lock,html.mn-lock body{overflow:hidden}
+</style>
+<div class="mn" id="mn" aria-hidden="true">
+  <div class="mn-dim" data-mn-close></div>
+  <div class="mn-panel" role="navigation" aria-label="전체 메뉴">
+    <button type="button" class="mn-x" data-mn-close aria-label="메뉴 닫기">✕</button>
+    <div class="mn-cta">
+      <a class="p" href="https://jobinside79.github.io/essay/#apply">자소서 상담 신청</a>
+      <a class="o" href="https://jobinside79.github.io/interview/#apply">면접 상담 신청</a>
+    </div>
+    <p class="mn-sub">매주 <b>5명만</b> 선정해 1:1로 진행해요</p>
+    <ul class="mn-list">
+      <li><a href="https://jobinside79.github.io/">홈</a></li>
+      <li><button type="button" aria-expanded="false">자기소개서 완성</button>
+        <div class="mn-acc"><ul>
+          <li><a href="https://jobinside79.github.io/essay/">자기소개서 컨설팅 소개</a></li>
+          <li><a href="https://jobinside79.github.io/essay/#problem">AI 자소서, 왜 떨어질까</a></li>
+          <li><a href="https://jobinside79.github.io/essay/#recommend">이런 분께 추천해요</a></li>
+          <li><a href="https://jobinside79.github.io/essay/#process">5단계 커리큘럼</a></li>
+          <li><a href="https://jobinside79.github.io/essay/#cases">합격 사례</a></li>
+          <li><a href="https://jobinside79.github.io/essay/#reviews">실제 후기</a></li>
+          <li><a class="go" href="https://jobinside79.github.io/essay/#apply">자소서 상담 신청 →</a></li>
+        </ul></div></li>
+      <li><button type="button" aria-expanded="false">면접 완성</button>
+        <div class="mn-acc"><ul>
+          <li><a href="https://jobinside79.github.io/interview/">면접 컨설팅 소개</a></li>
+          <li><a href="https://jobinside79.github.io/interview/#problem">기출만 외우면 될까</a></li>
+          <li><a href="https://jobinside79.github.io/interview/#recommend">이런 분께 추천해요</a></li>
+          <li><a href="https://jobinside79.github.io/interview/#process">5단계 커리큘럼</a></li>
+          <li><a href="https://jobinside79.github.io/interview/#cases">합격 사례</a></li>
+          <li><a href="https://jobinside79.github.io/interview/#reviews">실제 후기</a></li>
+          <li><a class="go" href="https://jobinside79.github.io/interview/#apply">면접 상담 신청 →</a></li>
+        </ul></div></li>
+      <li><button type="button" aria-expanded="false">취업인사이드</button>
+        <div class="mn-acc"><ul>
+          <li><a href="https://jobinside79.github.io/#about">컨설턴트 소개</a></li>
+          <li><a href="https://jobinside79.github.io/#cos">합격 기업 200곳+</a></li>
+          <li><a href="https://jobinside79.github.io/#curri">커리큘럼</a></li>
+          <li><a href="https://jobinside79.github.io/#reviews">수강생 후기</a></li>
+          <li><a href="https://jobinside79.github.io/#faq">자주 묻는 질문</a></li>
+        </ul></div></li>
+      <li><a href="https://jobinside79.github.io/#info">취업 정보</a></li>
+      <li><a class="hot" href="https://jobinside79.github.io/#contact">상담 신청</a></li>
+    </ul>
+    <div class="mn-foot">
+      <a class="k" href="https://open.kakao.com/o/sb9z4aMi" target="_blank" rel="noopener">💬 오픈채팅 문의</a>
+      <a href="https://blog.naver.com/wasgd94" target="_blank" rel="noopener">공식 블로그</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const mn=document.getElementById("mn"),H=document.documentElement;
+  // 같은 페이지 안의 링크는 #주소로 바꿔서 (페이지를 다시 불러오지 않고) 바로 이동
+  const here=location.origin+location.pathname;
+  mn.querySelectorAll("a[href]").forEach(a=>{const u=new URL(a.href,location.href);if(u.hash&&u.origin+u.pathname===here)a.setAttribute("href",u.hash)});
+  // 왼쪽 위 ☰ 버튼 넣기
+  const bar=document.querySelector("#topbar")||document.querySelector("nav .in");
+  const btn=document.createElement("button");btn.type="button";btn.className="mn-btn";btn.setAttribute("aria-label","메뉴 열기");btn.innerHTML="<i></i>";
+  bar.insertBefore(btn,bar.firstChild);
+  if(document.querySelector("#topbar")){ // 자기소개서·면접 페이지: 모바일에선 기존 탭 대신 메뉴 + 브랜드명
+    const br=document.createElement("a");br.className="mn-brand";br.href="https://jobinside79.github.io/";br.textContent="취업인사이드";
+    btn.after(br);
+    bar.querySelectorAll(".home,.nav").forEach(e=>e.classList.add("mn-hide-m"));
+  }else{ bar.querySelectorAll(".scroll").forEach(e=>e.classList.add("mn-hide-m")) }
+  const open=()=>{mn.classList.add("open");mn.setAttribute("aria-hidden","false");H.classList.add("mn-lock")};
+  const close=()=>{mn.classList.remove("open");mn.setAttribute("aria-hidden","true");H.classList.remove("mn-lock")};
+  btn.addEventListener("click",open);
+  mn.querySelectorAll("[data-mn-close]").forEach(e=>e.addEventListener("click",close));
+  addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  mn.querySelectorAll(".mn-list>li>button").forEach(b=>b.addEventListener("click",()=>{const li=b.parentElement,on=!li.classList.contains("on");li.classList.toggle("on",on);b.setAttribute("aria-expanded",on)}));
+  // 지금 보고 있는 페이지의 카테고리는 펼쳐서 시작
+  const cur=location.pathname.includes("/essay")?0:location.pathname.includes("/interview")?1:-1;
+  if(cur>=0){const b=mn.querySelectorAll(".mn-list>li>button")[cur];b.parentElement.classList.add("on");b.setAttribute("aria-expanded","true")}
+  // 메뉴 안 링크를 누르면 메뉴를 닫고 이동 (같은 페이지 이동은 위치 고정 기능이 처리)
+  mn.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{if(a.getAttribute("href").startsWith("#"))close()}));
+  addEventListener("pageshow",close);
 })();
 </script>
 </body>
