@@ -305,6 +305,23 @@ img{-webkit-user-drag:none}
 @keyframes tap{0%,100%{transform:translate(0,0)}40%{transform:translate(-8px,-8px)}55%{transform:translate(-8px,-8px) scale(.88)}70%{transform:translate(-8px,-8px)}}
 @media(max-width:600px){.course .btn.go{align-self:stretch;font-size:18px}}
 @media(prefers-reduced-motion:reduce){.course .btn.go,.course .btn.go::after,.course .btn.go .tap{animation:none}}
+#done{background:var(--bg)}
+#done h2{text-align:center}#done .lead{text-align:center;margin-inline:auto}
+.dn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.dc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 10px 30px rgba(20,35,77,.08);transition:transform .25s,box-shadow .25s}
+.dc:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(20,35,77,.18)}
+.dc .ph{position:relative;aspect-ratio:1200/630;overflow:hidden;background:var(--navy)}
+.dc .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.dc:hover .ph img{transform:scale(1.06)}
+.dc .ph b{position:absolute;left:16px;top:16px;background:var(--acc);color:#fff;font-size:15px;padding:6px 14px;border-radius:99px}
+.dc .bd{padding:24px clamp(20px,3vw,30px) 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dc h3{margin:0;font-size:clamp(24px,3vw,30px);font-weight:700;color:var(--hi)}
+.dc p{margin:0 0 14px;color:var(--mut)}
+.dc .gl{position:relative;align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;font-weight:700;font-size:18px;min-height:56px;padding:0 28px;border-radius:14px;box-shadow:0 10px 24px rgba(255,107,74,.35);animation:goPulse 2.2s ease-in-out infinite}
+.dc .gl::after{content:"→";display:inline-block;animation:goArrow 1.2s ease-in-out infinite}
+.dc .gl .tap{position:absolute;right:-14px;bottom:-22px;font-size:32px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));animation:tap 1.6s ease-in-out infinite}
+@media(max-width:600px){.dc .gl{align-self:stretch;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.dc,.dc .ph img,.dc .gl,.dc .gl::after,.dc .gl .tap{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -461,6 +478,15 @@ img{-webkit-user-drag:none}
   <div class="posts" id="posts" role="tabpanel"></div>
   <div class="pg" id="ppg"></div>
   <p class="note">평소에는 최근 글 30개를 보여 주고, 검색하면 카테고리의 모든 글에서 찾습니다. <a id="allLink" href="https://blog.naver.com/wasgd94"></a></p>
+</div></section>
+
+<section id="done" class="band"><div class="in">
+  <h2>자기소개서 완성 · 면접 완성</h2>
+  <p class="lead">필요한 과정을 골라 자세한 안내를 확인하세요.</p>
+  <div class="dn">
+    <a class="dc" href="essay/"><div class="ph"><img src="essay/img/og2.jpg" alt="1:1 자기소개서 첨삭, 합격률 85%" loading="lazy" width="1200" height="630"><b>STEP 1</b></div><div class="bd"><h3>자기소개서 완성</h3><p>한 번의 인터뷰로 경험을 끌어내, 바로 제출할 수 있는 자기소개서로 완성합니다.</p><span class="gl">자기소개서 페이지로<span class="tap" aria-hidden="true">👆</span></span></div></a>
+    <a class="dc" href="interview/"><div class="ph"><img src="interview/img/og2.jpg" alt="1:1 모의면접 컨설팅, 합격률 85%" loading="lazy" width="1200" height="630"><b>STEP 2</b></div><div class="bd"><h3>면접 완성</h3><p>예상 질문 추출부터 모의면접 피드백, 추천 답변 스크립트까지 준비합니다.</p><span class="gl">면접 페이지로<span class="tap" aria-hidden="true">👆</span></span></div></a>
+  </div>
 </div></section>
 
 <section id="faq" class="band"><div class="in">
