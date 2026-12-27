@@ -152,6 +152,16 @@ section{padding:110px 0;position:relative;overflow:hidden}
 .rnote a{color:var(--navy);font-weight:700}
 .more{display:block;margin:12px auto 0;font:inherit;font-weight:700;background:none;border:none;color:var(--navy);font-size:16px;cursor:pointer;text-decoration:underline}
 .rpane{display:none}.rpane.act{display:block}
+.rtabs{flex-wrap:wrap}
+#pane-new .rgrid{align-items:start}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.qcard{background:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 10px 30px rgba(22,32,74,.08)}
+.qcard figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.qcard b{font-size:20px;font-weight:800;color:var(--navy)}
+.qcard span{color:var(--sub);font-size:14px;white-space:nowrap}
+.qcard blockquote{font-size:16px;line-height:1.7}
+.qcard mark{background:linear-gradient(transparent 62%,rgba(255,206,58,.6) 62%);color:inherit;font-weight:700}
+@media (max-width:760px){.qgrid{grid-template-columns:1fr}.qcard{padding:24px 22px}.rtabs button{padding:10px 16px;font-size:15px}}
 
 /* form */
 .form{max-width:760px;margin:0 auto;background:#fff;color:var(--ink);border-radius:28px;padding:40px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.3)}
@@ -346,7 +356,7 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
   <div class="wrap">
     <div class="head rv"><span class="tag">실제 합격 사례</span><h2>스펙이 아니라,<br>증명이 합격을 만듭니다</h2></div>
     <div class="marquee"><div class="track" id="mq"></div></div>
-    <div class="cases" id="cases"></div>
+    <div class="cases" id="caselist"></div>
   </div>
 </section>
 
@@ -377,10 +387,24 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
   <div class="wrap">
     <div class="head rv"><span class="tag">100% 리얼 멘티 후기</span><h2>실제 후기로 확인하세요</h2><p>작성자와 시간까지 확인 가능한 실제 후기입니다.</p></div>
     <div class="rtabs rv">
-      <button class="act" data-pane="kakao">카톡 합격 소식</button>
+      <button class="act" data-pane="new">최근 후기</button>
+      <button data-pane="kakao">카톡 합격 소식</button>
       <button data-pane="soomgo">숨고 후기</button>
     </div>
-    <div class="rpane act" id="pane-kakao">
+    <div class="rpane act" id="pane-new">
+      <div class="rgrid">
+        <div class="rimg rv l"><img src="img/review_hynix_operator.webp" alt="2026년 11월 SK하이닉스 오퍼레이터 서류 합격 소식을 전한 카카오톡" loading="lazy"></div>
+        <div class="rimg rv r"><img src="img/review_hynix_maint.webp" alt="2026년 11월 SK하이닉스 메인트 서류 합격 소식을 전한 카카오톡" loading="lazy"></div>
+      </div>
+      <div class="qgrid">
+        <figure class="qcard rv"><figcaption><b>두산전자</b><span>2026.12.15</span></figcaption><blockquote>제힘으로 어떻게든 자소서를 써보겠다고 며칠씩 고민하면서 썼다 지웠다를 반복하고 AI를 통해서 몇 번을 고쳤다를 반복해도 원하는 결과물은 나오지 않았습니다. 하지만 취업인사이드는 달랐습니다. <mark>인터뷰를 진행하시고 질문지를 통해 과하지 않고 AI가 쓴 느낌이 아닌 직접 쓴 자연스러운 자소서로 완성시켜주셨습니다.</mark></blockquote></figure>
+        <figure class="qcard rv d1"><figcaption><b>KT&amp;G</b><span>서류 합격</span></figcaption><blockquote>우선 간단하게 저의 이력이나 자격등을 물어보시고 나서 사전에 인터뷰 스크립트를 제작해주시고, <mark>전화 인터뷰를 통한 저의 이야기를 자소서에 온전히 넣어주시고 저의 강점을 잘 살려주셔서 이번 채용에 좋은 결과가 나온거같습니다.</mark></blockquote></figure>
+        <figure class="qcard rv"><figcaption><b>서울우유협동조합</b><span>2026.12.6</span></figcaption><blockquote>우선 신청할 때 말씀드린 저의 스펙만 듣고, 지원 기업의 자기소개서 양식에 맞추어서 바로 당일 저녁에 질문지를 만들어 주십니다. (중략) <mark>결과물을 보며 아.. 내가 정말 열심히 살아왔구나 하고 자신감을 얻게 되었습니다.</mark></blockquote></figure>
+        <figure class="qcard rv d1"><figcaption><b>KB손해보험</b><span>2026.10.27</span></figcaption><blockquote>인턴 경력도 쌓았지만 2년 연속 서탈이 많아서 도움을 얻고자 신청했습니다. (중략) <mark>단순히 제가 쓴 글을 가지고 문장을 고치거나, 내용을 수정하는 수준이 아니라 진짜.... 에피소드를 새로 태어나게 해주십니다...!!!</mark></blockquote></figure>
+      </div>
+      <p class="rnote">블로그 댓글 후기에서 일부를 그대로 옮겼습니다. <a href="https://blog.naver.com/wasgd94/223131984412" target="_blank" rel="noopener">원문 댓글 보기</a></p>
+    </div>
+    <div class="rpane" id="pane-kakao">
       <div class="rgrid g1">
         <div class="rimg rv"><img src="img/review_kakao2.jpg" alt="카카오톡 합격 소식" loading="lazy"></div>
       </div>
@@ -440,7 +464,11 @@ footer{background:#0e1532;color:#8a92b2;text-align:center;padding:30px;font-size
 
 <script>
 const KAKAO="https://open.kakao.com/o/sb9z4aMi";
-const CASES=[["1회 서류 & 면접","고졸 · 동종업계 2년","대기업 생산직 최종합격"],
+const CASES=[["서류 컨설팅","반도체 관련 학과, 자격증 3개","SK하이닉스 오퍼레이터 서류합격"],
+["서류 컨설팅","기계공학, 자격증 3개 이상","SK하이닉스 메인트 서류합격"],
+["서류 & 면접 패키지","특성화고 졸업, 업무경력 약 2년","에이치씨엠(HCM) 서류, 면접 합격"],
+["서류 & 면접","화학 전공, 업무경력 1년 미만","삼천리 안전관리 최종합격"],
+["1회 서류 & 면접","고졸 · 동종업계 2년","대기업 생산직 최종합격"],
 ["1회 서류","지거국 이공계 · 공백 5개월","대기업 생산관리 서류합격"],
 ["1회 서류 & 면접","지방사립 경상계열","1금융 행원 최종합격"],
 ["1회 서류","지방사립 어문계열","공공기관 서류합격 (서류 30배수)"],
@@ -448,7 +476,7 @@ const CASES=[["1회 서류 & 면접","고졸 · 동종업계 2년","대기업 �
 ["2회 서류 & 면접","지거국 IT학과 · 동종업계 1년","1금융 최종합격"],
 ["취업성공패키지","초대졸 화학과 · 공백 6개월","중견기업 생산관리 최종합격"],
 ["서류 2회 · 면접 2회","국숭세단 비전공자 · 영업관리 2년","항공사 승무원 최종합격"]];
-const cases=document.getElementById("cases"),mq=document.getElementById("mq");
+const cases=document.getElementById("caselist"),mq=document.getElementById("mq");
 CASES.forEach((c,i)=>{
   const d=document.createElement("div");d.className="case rv d"+(i%2+1);
   d.innerHTML=`<span class="p">${c[0]}</span><div class="s">${c[1]}</div><div class="r ${c[2].includes("최종")?"red":""}">${c[2]}</div>`;
