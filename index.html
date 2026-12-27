@@ -60,10 +60,19 @@ nav .scroll a:hover{opacity:1;text-decoration:underline}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .tabs button,.chips button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .tabs button[aria-selected=true],.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.posts{border-top:2px solid var(--ink)}
-.post{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line)}
-.post i{font-style:normal;font-size:13px;font-weight:600;color:var(--hi)}
-.post span{color:var(--mut);font-size:14px;white-space:nowrap}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nitem{display:flex;align-items:center;gap:18px;background:var(--card);border-radius:20px;padding:22px 24px;color:inherit;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.nitem:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,35,77,.12)}
+.nitem .t{flex:1;min-width:0}
+.nitem h3{font-size:18px;font-weight:800;color:var(--hi);line-height:1.4;margin:0}
+.nitem p{color:var(--mut);font-size:14.5px;margin:4px 0 0}
+.nitem .dd{flex:none;text-align:center;min-width:78px;font-size:13px;color:var(--mut)}
+.nitem .dd b{display:block;font-size:19px;font-weight:800;color:var(--hi);white-space:nowrap}
+.nitem .dd.hot b{color:var(--acc)}
+.posts .empty{grid-column:1/-1}
+#info .it{font-size:clamp(32px,5vw,52px);line-height:1.3;font-weight:800;margin:0}
+#info .tabs{justify-content:center}#info .srch{margin-inline:auto}#info .rc,#info>.in>.note{text-align:center}
+@media(max-width:760px){.posts{grid-template-columns:minmax(0,1fr)}.nitem{padding:18px;gap:12px}}
 #allLink{color:var(--hi);font-weight:600}
 .srch{position:relative;margin-bottom:8px;max-width:560px}
 .srch svg{position:absolute;left:14px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
@@ -72,8 +81,6 @@ nav .scroll a:hover{opacity:1;text-decoration:underline}
 .red{color:#e0241b;font-weight:700}
 :root[data-theme=dark] .red{color:#ff5a4f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .red{color:#ff5a4f}}
-a.post{text-decoration:none}.post h3{font-size:17px;font-weight:600;line-height:1.4}a.post:hover h3{text-decoration:underline}
-@media(max-width:560px){.post{grid-template-columns:1fr;gap:4px}}
 .empty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:32px 4px;border-bottom:1px solid var(--line)}
 .empty svg{width:72px;height:72px}
 .empty p{color:var(--mut)}
@@ -286,18 +293,9 @@ nav a.navcta:hover{text-decoration:none;filter:brightness(1.08)}
 
 .ihd{text-align:center;margin-bottom:28px}
 .ik{display:inline-block;font-size:15px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:6px 16px;margin-bottom:14px}
-#info .ibig{font-size:clamp(56px,10vw,120px);line-height:1.05;letter-spacing:-.04em;font-weight:700;margin:0}
-.ibig span{display:inline-block;background:linear-gradient(180deg,var(--hi) 30%,var(--acc) 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ibar{display:block;width:min(360px,60%);height:8px;border-radius:8px;margin:18px auto 0;background:linear-gradient(90deg,var(--acc),#ffb39f);transform-origin:left}
 #info .lead{text-align:center;margin-left:auto;margin-right:auto}
 .ihd.anim .ik{opacity:0;transform:translateY(14px)}
-.ihd.anim .ibig span{opacity:0;transform:translateY(40px) scale(.6)}
-.ihd.anim .ibar{transform:scaleX(0)}
 .ihd.go .ik{opacity:1;transform:none;transition:.5s ease}
-.ihd.go .ibig span{animation:ipop .6s cubic-bezier(.34,1.56,.64,1) forwards}
-.ihd.go .ibig span:nth-child(1){animation-delay:.1s}.ihd.go .ibig span:nth-child(2){animation-delay:.2s}.ihd.go .ibig span:nth-child(3){animation-delay:.32s}.ihd.go .ibig span:nth-child(4){animation-delay:.42s}
-.ihd.go .ibar{transform:scaleX(1);transition:transform .7s .6s cubic-bezier(.22,1,.36,1)}
-@keyframes ipop{to{opacity:1;transform:none}}
 .rhead,.feat{scroll-margin-top:90px}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -493,18 +491,18 @@ img{-webkit-user-drag:none}
 </div></section>
 
 <section id="info" class="band"><div class="in">
-  <div class="ihd" id="ihd"><p class="ik">채용 공고 · 자소서 작성법 · 면접 준비</p><h2 class="ibig"><span>취</span><span>업</span> <span>정</span><span>보</span></h2><i class="ibar" aria-hidden="true"></i></div>
-  <p class="lead">채용 공고별 자기소개서 작성법, 기업별 면접 준비 방법, 컨설팅 후기를 모아 둡니다.</p>
+  <div class="ihd" id="ihd"><p class="ik">취업 정보</p><h2 class="it">지금 지원할 수 있는<br>채용 공고</h2></div>
+  <p class="lead">공고별 자소서 문항과 합격 스펙, 기업별 면접 준비 방법을 정리했습니다.</p>
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" id="t-job" aria-selected="true">채용 공고 (자소서 작성법)</button>
-    <button type="button" role="tab" id="t-essay" aria-selected="false">기업별 면접 준비 방법</button>
-    <button type="button" role="tab" id="t-rev" aria-selected="false">컨설팅 후기</button>
+    <button type="button" role="tab" id="t-job" aria-selected="true">채용 공고</button>
+    <button type="button" role="tab" id="t-essay" aria-selected="false">면접 준비</button>
+    <button type="button" role="tab" id="t-rev" aria-selected="false">컨설팅 일지</button>
   </div>
   <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="ps" type="search" placeholder="기업명으로 검색 (예: SK하이닉스, 삼천리)" aria-label="기업명으로 글 검색"></div>
   <p class="rc" id="rc" aria-live="polite"></p>
   <div class="posts" id="posts" role="tabpanel"></div>
   <div class="pg" id="ppg"></div>
-  <p class="note">평소에는 최근 글 30개를 보여 주고, 검색하면 카테고리의 모든 글에서 찾습니다. <a id="allLink" href="https://blog.naver.com/wasgd94"></a></p>
+  <p class="note">마감일은 달라질 수 있으니 지원 전 공고 원문을 확인하시기 바랍니다. 마감된 공고와 지난 글은 검색으로 찾을 수 있습니다. <a id="allLink" href="https://blog.naver.com/wasgd94"></a></p>
 </div></section>
 
 <section id="done" class="band"><div class="in">
@@ -565,13 +563,36 @@ const catNo={job:11,essay:7,rev:15};
 const empt={rev:['아직 올라온 컨설팅 후기 글이 없습니다.','블로그의 컨설팅 후기 글이 올라오면 이곳에 표시됩니다.'],job:['아직 올라온 글이 없습니다.','채용 공고와 기업별 자기소개서 작성법이 올라오면 이곳에 표시됩니다.'],essay:['아직 올라온 면접 준비 글이 없습니다.','기업별 면접 준비 방법이 올라오면 이곳에 표시됩니다.']};
 const icon='<svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="8" width="52" height="56" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><rect x="20" y="22" width="32" height="5" rx="2.5" fill="var(--hi)"/><rect x="20" y="34" width="26" height="5" rx="2.5" fill="var(--line)"/><rect x="20" y="46" width="20" height="5" rx="2.5" fill="var(--line)"/></svg>';
 let tab='job';
-let pp=1,all=null;const PER=5;
+let pp=1,all=null;const PER=12;
+/* 마감일: 글의 4번째 값(2027-01-05 또는 '채용 시 마감') → 제목의 ~12.27 → 없음. 마감된 공고는 한국 시간 기준으로 자동으로 빠집니다. */
+const DAY=864e5,today=Date.parse(new Date(Date.now()+9*36e5).toISOString().slice(0,10)),posted=r=>Date.parse(r[2].replace(/\./g,'-'));
+function due(r){
+  if(/^\d{4}-\d\d-\d\d$/.test(r[3]||''))return Date.parse(r[3]);
+  if(r[3])return null;
+  const m=r[1].match(/~\s*(\d{1,2})\.(\d{1,2})(?!\d)/);if(!m)return null;
+  const p=new Date(posted(r));return Date.UTC(p.getUTCFullYear()+(+m[1]<p.getUTCMonth()+1-6?1:0),m[1]-1,+m[2]);
+}
+function openJobs(l){
+  const o=l.map(r=>[r,due(r)]).filter(([r,d])=>d===null?today-posted(r)<=30*DAY:d>=today);
+  o.sort((a,b)=>(a[1]??Infinity)===(b[1]??Infinity)?posted(b[0])-posted(a[0]):(a[1]??Infinity)-(b[1]??Infinity));
+  return o.length?o.map(x=>x[0]):l;
+}
+function card(r){
+  const a=r[1].replace(/[🚩🔹➡]\uFE0F?/gu,'').replace(/\(?~\s*[\d.]*\)?/g,'').replace(/\?/g,'').split(' / ').map(x=>x.trim()).filter(Boolean);
+  let b=`<span class="dd">${esc(r[2].slice(2))}</span>`;
+  if(tab==='job'){
+    const d=due(r),n=d===null?0:Math.round((d-today)/DAY),x=new Date(d||0);
+    if(d!==null)b=`<span class="dd ${n>=0&&n<=3?'hot':''}"><b>${n<0?'마감':n?'D-'+n:'오늘 마감'}</b>${n<0?esc(r[2].slice(2)):`${x.getUTCMonth()+1}.${x.getUTCDate()}까지`}</span>`;
+    else if(today-posted(r)<=30*DAY)b=`<span class="dd"><b>모집 중</b>${esc(r[3]||'마감일 확인')}</span>`;
+  }
+  return `<a class="nitem" href="https://blog.naver.com/wasgd94/${Number(r[0])}"><span class="t"><h3>${esc(a[0]||r[1])}</h3>${a[1]?`<p>${esc(a.slice(1).join(', '))}</p>`:''}</span>${b}</a>`;
+}
 fetch('posts.json').then(r=>r.ok?r.json():null).then(d=>{if(d){all=d;if($('ps').value.trim())showPosts()}}).catch(()=>{});
 $('ps').addEventListener('input',()=>{pp=1;showPosts()});
 function showPosts(){
-  const q=$('ps').value.trim().toLowerCase().replace(/\s+/g,''),src=q?(all?.[tab]||posts[tab]):posts[tab],l=q?src.filter(x=>String(x[1]).toLowerCase().replace(/\s+/g,'').includes(q)):src,lab={job:'채용·자소서',essay:'면접 준비',rev:'컨설팅 후기'}[tab];
+  const q=$('ps').value.trim().toLowerCase().replace(/\s+/g,''),src=q?(all?.[tab]||posts[tab]):posts[tab],l=q?src.filter(x=>String(x[1]).toLowerCase().replace(/\s+/g,'').includes(q)):tab==='job'?openJobs(src):src,lab={job:'채용 공고',essay:'면접 준비',rev:'컨설팅 일지'}[tab];
   const pages=Math.ceil(l.length/PER);pp=Math.min(pp,pages||1);
-  $('posts').innerHTML=l.length?l.slice((pp-1)*PER,pp*PER).map(([n,h,d])=>`<a class="post" href="https://blog.naver.com/wasgd94/${Number(n)}"><i>${lab}</i><h3>${esc(h)}</h3><span>${esc(d)}</span></a>`).join(''):(q?`<div class="empty">${icon}<div><h3>검색 결과가 없습니다.</h3><p>기업명을 줄이거나 다른 이름으로 검색해 보세요. 예: 하이닉스</p></div></div>`:`<div class="empty">${icon}<div><h3>${empt[tab][0]}</h3><p>${empt[tab][1]}</p></div></div>`);
+  $('posts').innerHTML=l.length?l.slice((pp-1)*PER,pp*PER).map(card).join(''):(q?`<div class="empty">${icon}<div><h3>검색 결과가 없습니다.</h3><p>기업명을 줄이거나 다른 이름으로 검색해 보세요. 예: 하이닉스</p></div></div>`:`<div class="empty">${icon}<div><h3>${empt[tab][0]}</h3><p>${empt[tab][1]}</p></div></div>`);
   $('ppg').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i+1}" aria-current="${i+1===pp}">${i+1}</button>`).join(''):'';
   $('rc').textContent=q?`'${$('ps').value.trim()}' 검색 결과 ${l.length}개${all?'':' (최근 글 기준)'}`:'';
   $('allLink').href=`https://blog.naver.com/PostList.naver?blogId=wasgd94&categoryNo=${catNo[tab]}`;
