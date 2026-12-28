@@ -587,7 +587,7 @@ function card(r){
   }
   return `<a class="nitem" href="https://blog.naver.com/wasgd94/${Number(r[0])}"><span class="t"><h3>${esc(a[0]||r[1])}</h3>${a[1]?`<p>${esc(a.slice(1).join(', '))}</p>`:''}</span>${b}</a>`;
 }
-fetch('posts.json').then(r=>r.ok?r.json():null).then(d=>{if(d){all=d;if($('ps').value.trim())showPosts()}}).catch(()=>{});
+fetch('posts.json').then(r=>r.ok?r.json():null).then(d=>{if(d){all=d;for(const k in posts)if(d[k])posts[k]=d[k].slice(0,Math.max(posts[k].length,PER));showPosts()}}).catch(()=>{});
 $('ps').addEventListener('input',()=>{pp=1;showPosts()});
 function showPosts(){
   const q=$('ps').value.trim().toLowerCase().replace(/\s+/g,''),src=q?(all?.[tab]||posts[tab]):posts[tab],l=q?src.filter(x=>String(x[1]).toLowerCase().replace(/\s+/g,'').includes(q)):tab==='job'?openJobs(src):src,lab={job:'채용 공고',essay:'면접 준비',rev:'컨설팅 일지'}[tab];
